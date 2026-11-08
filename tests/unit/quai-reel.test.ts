@@ -17,10 +17,11 @@
  * ── Les chiffres sont des reperes, pas des cibles ──────────────────────────
  *
  * Ils changent si le quai change. Ce qui est fige ici, ce sont les RAPPORTS
- * entre les chiffres : plus de fichiers video que de figures, deux chapitres
- * pour un dossier de medias sans figure comptee deux fois. Ces rapports-la
- * sont la raison d'etre des regles 3.1, 2.3 et 3.5, et ils ne doivent pas
- * changer en silence.
+ * entre les chiffres : une video par figure, deux chapitres pour un dossier
+ * de medias sans figure comptee deux fois, un chapitre qui sert les figures
+ * d'un autre dossier. Ces rapports-la sont la raison d'etre des regles 3.1,
+ * 2.3 et 3.5, et ils ne doivent pas changer en silence. Les comptages par
+ * volume sont ceux que l'editeur a valides pour la V2.
  */
 
 import fs from 'node:fs';
@@ -29,6 +30,7 @@ import path from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
 
 import { fabriquerIndex, type Fabrication } from '@/index/fabriquer';
+import { nombreDeChapitres } from '@/index/index';
 import { lireManifestes } from '@/ouvrages/catalogue';
 
 /** Le quai, s'il est declare ET pose. Sinon, ces tests ne tournent pas. */
@@ -62,23 +64,50 @@ describe.skipIf(RACINE === null)('le quai reel — biology-2e', () => {
     expect(new Set(fiches().map((f) => f.langue))).toEqual(new Set(['fr', 'en', 'es']));
   });
 
-  it('regle 3.1 — 385 fichiers video sur le quai, 383 figures indexees', () => {
-    // Deux figures ont ete enregistrees en double sous un second nom de
-    // fichier, memes octets. La narration ne les connait pas ; l'index non
-    // plus. Aucun doublon n'a eu a etre reconnu pour cela.
-    const surLeQuai = fs
-      .readdirSync(path.join(RACINE!, 'biology-2e', 'media', 'fr', 'video'))
-      .reduce(
-        (somme, chapitre) =>
-          somme +
-          fs.readdirSync(path.join(RACINE!, 'biology-2e', 'media', 'fr', 'video', chapitre)).length,
-        0,
-      );
+  it('regle 3.1 — 379 narrations, 379 figures indexees, chacune avec sa video', () => {
+    // La livraison V2 du 8 novembre 2026, nettoyee par l'atelier : plus de
+    // doublon video ni de narration orpheline. Le cas du doublon est fige sur
+    // le quai d'essai (index-fabrication.test.ts).
+    const compter = (sorte: string) =>
+      fs
+        .readdirSync(path.join(RACINE!, 'biology-2e', 'media', 'fr', sorte))
+        .reduce(
+          (somme, chapitre) =>
+            somme + fs.readdirSync(path.join(RACINE!, 'biology-2e', 'media', 'fr', sorte, chapitre)).length,
+          0,
+        );
     const indexees = adresses().filter((a) => /^biology-2e-vol-\d+\/fr\/media\/video\//.test(a));
 
-    expect(surLeQuai).toBe(385);
-    expect(indexees).toHaveLength(383);
-    expect(fiches().filter((f) => f.langue === 'fr').reduce((s, f) => s + f.figures, 0)).toBe(383);
+    expect(compter('narration')).toBe(379);
+    expect(indexees).toHaveLength(379);
+    expect(fiches().filter((f) => f.langue === 'fr').reduce((s, f) => s + f.figures, 0)).toBe(379);
+  });
+
+  it('les comptages de reference de l’editeur, volume par volume', () => {
+    // 42 chapitres, volumes recomposes. Le volume IV en a 14 : le chapitre 7
+    // est en deux parties, `chapter_31a` et `chapter_31b` (regle 2.3).
+    const attendus = [
+      { volume: 1, chapitres: 9, figures: 91 },
+      { volume: 2, chapitres: 7, figures: 46 },
+      { volume: 3, chapitres: 8, figures: 53 },
+      { volume: 4, chapitres: 14, figures: 140 },
+      { volume: 5, chapitres: 4, figures: 49 },
+    ];
+    for (const fiche of fiches()) {
+      const attendu = attendus.find((a) => a.volume === fiche.volume)!;
+      expect(nombreDeChapitres(fiche.chapitres), `${fiche.volume} ${fiche.langue}`).toBe(attendu.chapitres);
+      expect(fiche.figures, `${fiche.volume} ${fiche.langue}`).toBe(attendu.figures);
+    }
+  });
+
+  it('regle 3.5 — le chapitre fondu compte et sert les figures d’un autre dossier', () => {
+    // Le chapitre 3 du volume I est `chapter_03` ; il affiche aussi les
+    // figures de `ch04`, dont le fichier de chapitre n'existe plus.
+    const volume = fiches().find((f) => f.volume === 1 && f.langue === 'fr')!;
+    expect(volume.chapitres[2].numero).toBe(3);
+    expect(volume.chapitres[2].figures).toBe(22);
+    expect(adresses().filter((a) => a.startsWith('biology-2e-vol-1/fr/media/video/ch04/'))).toHaveLength(7);
+    expect(fabrication.rapport.filter((l) => l.includes('affichee par aucun chapitre'))).toEqual([]);
   });
 
   it('regles 2.3 et 3.5 — 31a et 31b se partagent ch31 sans compter deux fois', () => {
@@ -92,7 +121,7 @@ describe.skipIf(RACINE === null)('le quai reel — biology-2e', () => {
     expect(volume.chapitres.filter((c) => c.numero === 31).map((c) => c.suffixe)).toEqual(['a', 'b']);
     expect(volume.chapitres.filter((c) => c.numero === 31).every((c) => c.figures > 0)).toBe(true);
     expect(parChapitre).toBe(volume.figures);
-    expect(volume.figures).toBe(137);
+    expect(volume.chapitres).toHaveLength(15);
   });
 
   it('regle 3.4 — les trois langues s’accordent sur les comptages', () => {
@@ -151,9 +180,8 @@ describe.skipIf(RACINE === null)('le quai reel — biology-2e', () => {
   });
 
   it('regle 4.6 — le rapport nomme ce qui cloche, sans faire tomber le reste', () => {
-    // Le quai a de vrais defauts : des liens vers des PDF qui n'y sont pas, et
-    // une image de couverture que chaque page d'accueil appelle sans qu'elle
-    // soit livree. Aucun n'empeche l'index d'exister.
+    // Le quai a de vrais defauts : des liens vers des PDF qui n'y sont pas.
+    // Aucun n'empeche l'index d'exister.
     expect(fabrication.rapport.length).toBeGreaterThan(0);
     expect(fiches()).toHaveLength(15);
     expect(fabrication.rapport.some((l) => l.includes('lien mort'))).toBe(true);
