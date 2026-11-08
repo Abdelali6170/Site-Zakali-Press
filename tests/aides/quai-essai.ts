@@ -14,6 +14,9 @@
  *               — l'interieur d'un volume n'est pas impose (regle 1.2 bis)
  *     · vol-2 : `chapitre_03a` et `chapitre_03b`, DEUX chapitres pour un seul
  *               dossier de medias `ch03` (regle 2.3)
+ *     · vol-2 : `chapitre_05` affiche une figure du dossier `ch04`, qu'aucun
+ *               fichier de chapitre ne porte, et laisse `fig-j` de son propre
+ *               dossier sans l'afficher — une fusion d'atelier (regle 3.5)
  *     · vol-2/en : ABSENT — une source incomplete est signalee (regle 2.4)
  *     · ch01 fr : 2 narrations, 3 videos — la troisieme est un doublon
  *               enregistre sous un autre nom (regle 3.1)
@@ -195,8 +198,19 @@ export function monterLeQuaiDEssai(): QuaiDEssai {
     pageDeSommaire('Le double, tome second', [
       { adresse: 'pages/chapitre_03a.html', titre: 'Chapitre 3a : premiere partie' },
       { adresse: 'pages/chapitre_03b.html', titre: 'Chapitre 3b : seconde partie' },
+      { adresse: 'pages/chapitre_05.html', titre: 'Chapitre 4 : la fusion' },
     ]),
   );
+  // Le chapitre 4 du volume est le fichier `chapitre_05` : l'atelier y a fondu
+  // l'ancien chapitre 4, dont il ne reste que le dossier de medias `ch04`. La
+  // page affiche `fig-h` (rangee dans ch04) et `fig-k` (dans ch05) — mais pas
+  // `fig-j`, ecartee a la fusion (regle 3.5).
+  ecrire(
+    path.join(double, 'vol-2', 'fr', 'pages', 'chapitre_05.html'),
+    pageDeChapitre('Chapitre 4', 'pages', ['fig-h.png', 'fig-k.png']),
+  );
+  ecrire(path.join(double, 'vol-2', 'fr', 'pages', 'images', 'fig-h.png'), octets(150));
+  ecrire(path.join(double, 'vol-2', 'fr', 'pages', 'images', 'fig-k.png'), octets(160));
   ecrire(
     path.join(double, 'vol-2', 'fr', 'pages', 'chapitre_03a.html'),
     pageDeChapitre('Chapitre 3a', 'pages', []),
@@ -241,6 +255,13 @@ export function monterLeQuaiDEssai(): QuaiDEssai {
   for (const nom of ['fig-d', 'fig-e', 'fig-f']) {
     ecrire(path.join(double, 'media', 'fr', 'narration', 'ch03', `${nom}.txt`), 'texte dit');
     ecrire(path.join(double, 'media', 'fr', 'video', 'ch03', `${nom}.mp4`), octets(1000));
+  }
+
+  // ch04 : aucun fichier de chapitre ne porte ce numero ; sa figure est
+  // affichee par `chapitre_05`. ch05 : `fig-j` n'est affichee nulle part.
+  for (const [chapitre, nom] of [['ch04', 'fig-h'], ['ch05', 'fig-k'], ['ch05', 'fig-j']]) {
+    ecrire(path.join(double, 'media', 'fr', 'narration', chapitre, `${nom}.txt`), 'texte dit');
+    ecrire(path.join(double, 'media', 'fr', 'video', chapitre, `${nom}.mp4`), octets(1000));
   }
 
   // ═══ essai-simple ════════════════════════════════════════════════════════

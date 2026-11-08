@@ -177,18 +177,44 @@ describe('regle 3.2 — les noms de figure sortent de la reference de comptage',
 
 describe('regle 2.3 — le suffixe de lettre fait partie de l’identite d’un chapitre', () => {
   const fiche = () => index.fiches.find((f) => f.ouvrage === 'essai-double' && f.volume === 2)!;
+  const du3 = () => fiche().chapitres.filter((c) => c.numero === 3);
 
   it('3a et 3b sont deux chapitres du sommaire', () => {
-    expect(fiche().chapitres.map((c) => c.suffixe)).toEqual(['a', 'b']);
-    expect(fiche().chapitres).toHaveLength(2);
+    expect(du3().map((c) => c.suffixe)).toEqual(['a', 'b']);
   });
 
   it('mais un seul dossier de medias, compte UNE fois', () => {
-    // Compter les figures par chapitre plutot que par dossier de medias
-    // donnait 150 figures a un volume qui en a 137.
-    const sommeParChapitre = fiche().chapitres.reduce((a, c) => a + c.figures, 0);
-    expect(sommeParChapitre).toBe(6);
-    expect(fiche().figures).toBe(3);
+    // Additionner les chapitres donnait 150 figures a un volume qui en a 137.
+    // 3a et 3b n'affichent aucune figure : chacun reprend tout `ch03`.
+    expect(du3().reduce((a, c) => a + c.figures, 0)).toBe(6);
+    // Les 3 de `ch03`, une fois, et les 2 du chapitre fondu (regle 3.5).
+    expect(fiche().figures).toBe(5);
+  });
+});
+
+describe('regle 3.5 — une figure appartient au chapitre dont la page l’affiche', () => {
+  const fusion = () =>
+    index.fiches
+      .find((f) => f.ouvrage === 'essai-double' && f.volume === 2)!
+      .chapitres.find((c) => c.numero === 5)!;
+
+  it('le chapitre compte les figures de sa page, quel que soit leur dossier', () => {
+    // `fig-h` vit dans ch04, `fig-k` dans ch05 ; `fig-j`, posee dans ch05,
+    // n'est pas affichee.
+    expect(fusion().figures).toBe(2);
+  });
+
+  it('les medias d’un autre dossier sont indexes a leur place, au niveau du chapitre', () => {
+    const charge = chargerIndex(index);
+    expect(entreeDe(charge, 'essai-double-vol-2/fr/media/video/ch04/fig-h.mp4')?.acces).toBe('reserve');
+    expect(entreeDe(charge, 'essai-double-vol-2/fr/media/narration/ch04/fig-h.txt')?.acces).toBe('reserve');
+  });
+
+  it('une figure qu’aucune page n’affiche n’est pas indexee, et elle est NOMMEE', () => {
+    expect(adresses().some((a) => a.includes('/fig-j.'))).toBe(false);
+    expect(remarques('« fig-j » n’est affichee par aucun chapitre')).toHaveLength(1);
+    // Les figures reprises par le repli au dossier ne sont pas des orphelines.
+    expect(remarques('n’est affichee par aucun chapitre')).toHaveLength(1);
   });
 });
 

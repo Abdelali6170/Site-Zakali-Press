@@ -17,9 +17,10 @@
  * ── Les chiffres sont des reperes, pas des cibles ──────────────────────────
  *
  * Ils changent si le quai change. Ce qui est fige ici, ce sont les RAPPORTS
- * entre les chiffres : 385 fichiers video pour 383 figures, 150 figures
- * comptees par chapitre pour 137 reelles. Ces ecarts-la sont la raison d'etre
- * des regles 3.1 et 2.3, et ils ne doivent pas se reboucher en silence.
+ * entre les chiffres : plus de fichiers video que de figures, deux chapitres
+ * pour un dossier de medias sans figure comptee deux fois. Ces rapports-la
+ * sont la raison d'etre des regles 3.1, 2.3 et 3.5, et ils ne doivent pas
+ * changer en silence.
  */
 
 import fs from 'node:fs';
@@ -80,15 +81,17 @@ describe.skipIf(RACINE === null)('le quai reel — biology-2e', () => {
     expect(fiches().filter((f) => f.langue === 'fr').reduce((s, f) => s + f.figures, 0)).toBe(383);
   });
 
-  it('regle 2.3 — le volume IV compte 150 figures par chapitre, et 137 reelles', () => {
+  it('regles 2.3 et 3.5 — 31a et 31b se partagent ch31 sans compter deux fois', () => {
     // `chapter_31a` et `chapter_31b` sont deux chapitres du sommaire, et un
-    // seul dossier de medias `ch31`. C'est l'ecart exact que la regle cite.
+    // seul dossier de medias `ch31`. Rattacher les figures au dossier leur
+    // donnait tout `ch31` a chacun : 150 figures pour 137. Chacun ne compte
+    // plus que celles que sa page affiche (regle 3.5).
     const volume = fiches().find((f) => f.volume === 4 && f.langue === 'fr')!;
     const parChapitre = volume.chapitres.reduce((somme, c) => somme + c.figures, 0);
 
-    expect(volume.chapitres).toHaveLength(14);
     expect(volume.chapitres.filter((c) => c.numero === 31).map((c) => c.suffixe)).toEqual(['a', 'b']);
-    expect(parChapitre).toBe(150);
+    expect(volume.chapitres.filter((c) => c.numero === 31).every((c) => c.figures > 0)).toBe(true);
+    expect(parChapitre).toBe(volume.figures);
     expect(volume.figures).toBe(137);
   });
 

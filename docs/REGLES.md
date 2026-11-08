@@ -212,8 +212,10 @@ classe mais pas la même structure : ils sont écartés.
 `chapter_31a` et `chapter_31b` sont **deux chapitres distincts** — mais ils
 partagent un seul dossier de médias, `ch31`.
 
-> **Pourquoi** — compter les figures par chapitre plutôt que par dossier de
-> médias donnait 150 figures à un volume qui en a 137.
+> **Pourquoi** — additionner les figures des chapitres donnait 150 figures à un
+> volume qui en a 137 : le total d'un volume compte chaque figure une fois.
+> Depuis la règle 3.5, chaque partie ne compte d'ailleurs que les figures que sa
+> page affiche.
 >
 > **Figé par** — un test sur un volume portant deux chapitres au même numéro.
 
@@ -264,6 +266,29 @@ figures, l'import le dit et poursuit.
 
 > **Pourquoi** — c'est presque toujours un défaut de rendu en amont. Le corriger
 > en silence masquerait le vrai problème.
+
+### 3.5 — Une figure appartient au chapitre dont la page l'affiche
+
+Les noms de figure viennent de la narration (règle 3.2), mais c'est la **page**
+qui dit lesquels sont les siens : une image qu'elle appelle et qui porte le nom
+d'une narration de l'ouvrage, quel que soit son dossier `chNN`. Ses médias sont
+indexés à leur place, au niveau d'accès du chapitre qui l'affiche.
+
+Une page qui n'affiche aucune figure sous son nom garde le dossier de son
+numéro de fichier — une source dont les illustrations ne portent pas le nom de
+leur narration est un cas normal (règle 1.9). Une figure qu'aucun chapitre ne
+s'attribue n'est pas indexée, et la fabrication la nomme.
+
+> **Pourquoi** — la V2 de Biology (8 novembre 2026) a fondu des chapitres :
+> `chapter_03` affiche les figures de `ch04`, et `chapter_04` n'existe plus.
+> Rattachées au dossier du numéro de fichier, ces figures n'étaient comptées
+> nulle part — 84 figures annoncées au lieu de 91 — et leurs vidéos répondaient
+> 404. Le même rattachement offrait une figure de `ch14` affichée dans un
+> chapitre réservé, parce que `chapter_14` était le chapitre offert.
+>
+> **Figé par** — un chapitre d'essai qui affiche une figure du dossier `ch04`,
+> qu'aucun fichier ne porte, et laisse une narration de son propre dossier sans
+> l'afficher.
 
 ---
 

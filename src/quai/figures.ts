@@ -5,6 +5,7 @@
  * Regle 3.1 — la NARRATION fait foi. L'audio est un repli. La video, JAMAIS.
  * Regle 3.2 — les noms de figure sortent de la reference de comptage.
  * Regle 3.3 — une figure s'identifie par son nom de base, pas par son numero.
+ * Regle 3.5 — une figure appartient au chapitre dont la page l'affiche.
  *
  * Deux figures de Biology ont ete enregistrees en double sous un second nom de
  * fichier, memes octets : la video annonce 385 figures la ou il y en a 383.
@@ -53,6 +54,49 @@ export function figuresDeChapitre(
     if (noms.length > 0) return { reference, noms };
   }
   return { reference: 'aucune', noms: [] };
+}
+
+/** Une figure connue de l'ouvrage : son nom de base, et le dossier `chNN` ou elle vit. */
+export type FigureConnue = {
+  nom: string;
+  numero: number;
+  reference: Exclude<ReferenceDeComptage, 'aucune'>;
+};
+
+/**
+ * Toutes les figures d'un ouvrage dans une langue, dossier par dossier, chacune
+ * comptee sur sa reference (regle 3.1). Rend une table `nom de base` → figures
+ * de ce nom : « fig1a » peut vivre dans deux dossiers (regle 3.3).
+ *
+ * C'est la page qui dira ensuite a quel chapitre chacune appartient (regle
+ * 3.5) : un dossier `chNN` n'est pas forcement celui d'un fichier de chapitre.
+ */
+export function figuresDeLOuvrage(
+  racine: string,
+  ouvrage: string,
+  langue: Langue,
+): Map<string, FigureConnue[]> {
+  const numeros = new Set<number>();
+  for (const reference of REFERENCES) {
+    const dossier = dossierMedia(racine, ouvrage, langue, reference);
+    if (!fs.existsSync(dossier)) continue;
+    for (const entree of fs.readdirSync(dossier, { withFileTypes: true })) {
+      const marque = /^ch(\d+)$/.exec(entree.name);
+      if (entree.isDirectory() && marque) numeros.add(Number(marque[1]));
+    }
+  }
+
+  const table = new Map<string, FigureConnue[]>();
+  for (const numero of [...numeros].sort((a, b) => a - b)) {
+    const { reference, noms } = figuresDeChapitre(racine, ouvrage, langue, numero);
+    if (reference === 'aucune') continue;
+    for (const nom of noms) {
+      const deja = table.get(nom) ?? [];
+      deja.push({ nom, numero, reference });
+      table.set(nom, deja);
+    }
+  }
+  return table;
 }
 
 /**

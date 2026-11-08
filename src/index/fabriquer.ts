@@ -2,6 +2,7 @@
  * src/index/fabriquer.ts
  * Zakali Press — fabriquer l'index depuis le quai.
  *
+ * Regle 3.5 — une figure appartient au chapitre dont la page l'affiche.
  * Regle 4.3 — ce qui est offert l'est par DEDUCTION, pas par liste.
  * Regle 4.4 — la narration est indexee, pas seulement lue.
  * Regle 4.5 — l'index porte aussi les fiches du catalogue.
@@ -38,7 +39,7 @@ import {
   fichierExtraitRelie,
   nomDeChapitreMedia,
 } from '@/quai/chemins';
-import { figuresDeChapitre, fichiersDeMedia } from '@/quai/figures';
+import { figuresDeLOuvrage, fichiersDeMedia, type FigureConnue } from '@/quai/figures';
 import { lireLicence } from '@/quai/licence';
 import {
   fichiersAppelesParUnePage,
@@ -75,6 +76,12 @@ class Chantier {
    */
   private readonly remarques = new Map<string, number>();
 
+  /** Les figures de chaque ouvrage, par langue — lues une fois (regle 3.5). */
+  private readonly connues = new Map<string, Map<string, FigureConnue[]>>();
+
+  /** Les figures qu'un chapitre au moins s'est vu attribuer : `ouvrage/langue/numero/nom`. */
+  readonly attribuees = new Set<string>();
+
   /**
    * `derives` : la racine des fichiers que le site fabrique (regle 6.7), ou
    * `null` si cette fabrication n'en lit aucun.
@@ -86,6 +93,16 @@ class Chantier {
 
   signaler(texte: string): void {
     this.remarques.set(texte, (this.remarques.get(texte) ?? 0) + 1);
+  }
+
+  figuresDe(ouvrage: string, langue: Langue): Map<string, FigureConnue[]> {
+    const clef = `${ouvrage}/${langue}`;
+    let table = this.connues.get(clef);
+    if (!table) {
+      table = figuresDeLOuvrage(this.racine, ouvrage, langue);
+      this.connues.set(clef, table);
+    }
+    return table;
   }
 
   get rapport(): string[] {
@@ -196,6 +213,8 @@ function fabriquerEdition(
    * Inscrit une page ET ce qu'elle appelle pour s'afficher (regle 4.3), en
    * suivant les feuilles de style d'un cran : une page offerte privee de ses
    * polices s'affiche avec des carres a la place des icones.
+   *
+   * Rend le contenu de la page, ou `null` si elle manque.
    */
   const inscrirePage = (dansLeVolume: string, acces: NiveauDAcces): string | null => {
     const absolu = path.join(dossier, dansLeVolume);
@@ -233,11 +252,12 @@ function fabriquerEdition(
         chantier.signaler(`${nom} : lien mort vers ${lien}.`);
       }
     }
-    return adresseDe(dansLeVolume);
+    return contenu;
   };
 
   // ── Le sommaire et la preface sont offerts (regle 4.3) ───────────────────
-  const adresseDuSommaire = inscrirePage('index.html', 'offert') ?? adresseDe('index.html');
+  inscrirePage('index.html', 'offert');
+  const adresseDuSommaire = adresseDe('index.html');
 
   let licence: string | null = null;
   if (sommaire.preface) {
@@ -251,19 +271,21 @@ function fabriquerEdition(
   // ── Les chapitres, dans l'ordre du sommaire ──────────────────────────────
   const offerts = manifeste.reglages.chapitresOfferts;
   const chapitres: ChapitreDeFiche[] = [];
-  const figuresParDossier = new Map<number, number>();
+  const connues = chantier.figuresDe(manifeste.id, langue);
+  // Regle 2.3 : `chapter_31a` et `chapter_31b` sont deux chapitres, mais un
+  // seul dossier `ch31`. Additionner les chapitres donnait 150 figures a un
+  // volume qui en a 137 — le total compte donc chaque figure UNE fois.
+  const figuresDuVolume = new Set<string>();
 
   sommaire.chapitres.forEach((chapitre, rang) => {
     const acces: NiveauDAcces = rang < offerts ? 'offert' : 'reserve';
-    inscrirePage(chapitre.adresse, acces);
+    const contenu = inscrirePage(chapitre.adresse, acces);
 
-    let figures = 0;
-    if (chapitre.numero !== null) {
-      figures = inscrireLesMedias(chantier, manifeste, langue, chapitre.numero, prefixe, acces, nom);
-      // Regle 2.3 : `chapter_31a` et `chapter_31b` sont deux chapitres, mais un
-      // seul dossier `ch31`. Compter par chapitre donnerait 150 figures a un
-      // volume qui en a 137 — le total se fait donc par DOSSIER.
-      figuresParDossier.set(chapitre.numero, figures);
+    const figures = figuresDuChapitre(chapitre.adresse, contenu, chapitre.numero, connues);
+    inscrireLesMedias(chantier, manifeste, langue, figures, prefixe, acces, nom);
+    for (const figure of figures) {
+      figuresDuVolume.add(`${figure.numero}/${figure.nom}`);
+      chantier.attribuees.add(`${manifeste.id}/${langue}/${figure.numero}/${figure.nom}`);
     }
 
     chapitres.push({
@@ -272,11 +294,11 @@ function fabriquerEdition(
       numero: chapitre.numero,
       suffixe: chapitre.suffixe,
       offert: acces === 'offert',
-      figures,
+      figures: figures.length,
     });
   });
 
-  const totalDeFigures = [...figuresParDossier.values()].reduce((a, b) => a + b, 0);
+  const totalDeFigures = figuresDuVolume.size;
 
   // ── Les PDF : reserves, toujours ─────────────────────────────────────────
   const pdfs: FichierDeFiche[] = [];
@@ -386,28 +408,78 @@ function inscrireLExtrait(
 }
 
 /**
- * Les medias d'un chapitre, au meme niveau d'acces que lui (regle 4.4).
+ * Regle 3.5 — une figure appartient au chapitre dont la page l'AFFICHE.
+ *
+ * Un dossier `chNN` n'est pas forcement celui d'un fichier de chapitre : quand
+ * l'atelier fusionne deux chapitres, `chapter_03` affiche aussi des figures
+ * rangees dans `ch04`, et `chapter_04` n'existe plus. Les noms viennent
+ * toujours de la narration (regle 3.2) ; la page dit seulement lesquels sont
+ * les siens, comme elle donne l'adresse de ses images (regle 2.1).
+ *
+ * Une page qui n'affiche aucune figure connue sous son nom — une source dont
+ * les illustrations ne portent pas le nom de leur narration — garde le dossier
+ * de son numero de fichier.
+ */
+function figuresDuChapitre(
+  adresse: string,
+  contenu: string | null,
+  numero: number | null,
+  connues: Map<string, FigureConnue[]>,
+): FigureConnue[] {
+  const affichees = new Map<string, FigureConnue>();
+  for (const appel of contenu === null ? [] : fichiersAppelesParUnePage(adresse, contenu)) {
+    const base = appel.slice(appel.lastIndexOf('/') + 1).replace(/\.[^.]+$/, '');
+    const candidates = connues.get(base);
+    if (!candidates) continue;
+    // « fig1a » peut vivre dans deux dossiers (regle 3.3) : celui du chapitre
+    // l'emporte, sinon le premier.
+    const figure = candidates.find((c) => c.numero === numero) ?? candidates[0];
+    affichees.set(`${figure.numero}/${figure.nom}`, figure);
+  }
+  if (affichees.size > 0) return [...affichees.values()];
+  if (numero === null) return [];
+  return [...connues.values()].flat().filter((f) => f.numero === numero);
+}
+
+/**
+ * Les medias des figures d'un chapitre, au meme niveau d'acces que lui (regle
+ * 4.4), chacune dans son propre dossier `chNN` (regle 3.5).
  *
  * La NARRATION fait foi : elle donne la liste des figures, et rien d'autre ne
  * la donne (regles 3.1 et 3.2). Une video dont le nom de base n'est pas dans
- * cette liste n'est PAS indexee — c'est ce qui ramene les 385 fichiers video de
- * Biology aux 383 figures reelles, sans qu'aucun doublon ait a etre reconnu.
- *
- * Rend le nombre de figures du chapitre.
+ * cette liste n'est PAS indexee — c'est ce qui ecarte un doublon enregistre
+ * sous un second nom, sans qu'il ait a etre reconnu.
  */
 function inscrireLesMedias(
   chantier: Chantier,
   manifeste: Manifeste,
   langue: Langue,
-  numeroDeChapitre: number,
+  figures: FigureConnue[],
   prefixe: string,
   acces: NiveauDAcces,
   nom: string,
-): number {
-  const figures = figuresDeChapitre(chantier.racine, manifeste.id, langue, numeroDeChapitre);
+): void {
+  const parDossier = new Map<number, FigureConnue[]>();
+  for (const figure of figures) {
+    parDossier.set(figure.numero, [...(parDossier.get(figure.numero) ?? []), figure]);
+  }
+  for (const [numero, duDossier] of parDossier) {
+    inscrireUnDossier(chantier, manifeste, langue, numero, duDossier, prefixe, acces, nom);
+  }
+}
+
+function inscrireUnDossier(
+  chantier: Chantier,
+  manifeste: Manifeste,
+  langue: Langue,
+  numeroDeChapitre: number,
+  figures: FigureConnue[],
+  prefixe: string,
+  acces: NiveauDAcces,
+  nom: string,
+): void {
   const chapitre = nomDeChapitreMedia(numeroDeChapitre);
-  if (figures.reference === 'aucune') return 0;
-  if (figures.reference === 'audio') {
+  if (figures.some((f) => f.reference === 'audio')) {
     chantier.signaler(
       `${nom} : ${chapitre} n’a pas de narration — les figures sont comptees sur l’audio.`,
     );
@@ -427,7 +499,7 @@ function inscrireLesMedias(
     // connaitre les fichiers. Remettre le reglage a `true` les remet en ligne.
     if (!servie) continue;
     const poses = fichiersDeMedia(chantier.racine, manifeste.id, langue, sorte, numeroDeChapitre);
-    for (const base of figures.noms) {
+    for (const { nom: base } of figures) {
       const fichier = poses.get(base);
       if (!fichier) {
         if (sorte !== 'audio') {
@@ -451,7 +523,26 @@ function inscrireLesMedias(
       );
     }
   }
-  return figures.noms.length;
+}
+
+/**
+ * Une figure qu'aucun chapitre n'affiche n'entre pas dans l'index : elle est
+ * NOMMEE (regle 4.6). C'est d'ordinaire une figure ecartee par l'atelier, dont
+ * la narration est restee sur le quai.
+ */
+function signalerLesFiguresSansChapitre(chantier: Chantier, manifeste: Manifeste, fiches: Fiche[]): void {
+  for (const langue of manifeste.langues) {
+    if (!fiches.some((f) => f.langue === langue)) continue;
+    for (const figures of chantier.figuresDe(manifeste.id, langue).values()) {
+      for (const figure of figures) {
+        if (chantier.attribuees.has(`${manifeste.id}/${langue}/${figure.numero}/${figure.nom}`)) continue;
+        chantier.signaler(
+          `${manifeste.id} ${langue} : ${nomDeChapitreMedia(figure.numero)} — « ${figure.nom} » ` +
+            'n’est affichee par aucun chapitre, elle n’est pas indexee.',
+        );
+      }
+    }
+  }
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -537,6 +628,7 @@ export function fabriquerIndex(
       comparerLesLangues(chantier, duManifeste, volume.numero);
     }
     comparerLesCouvertures(chantier, manifeste);
+    signalerLesFiguresSansChapitre(chantier, manifeste, duManifeste);
     fiches.push(...duManifeste);
   }
 
