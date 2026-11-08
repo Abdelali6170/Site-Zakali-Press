@@ -50,21 +50,21 @@
       "price": 3900,
       "fr": {
         "slug": "biologie-volume-i",
-        "title": "Biologie — Volume I : Fondements moléculaires et cellulaires de la vie",
-        "tagline": "Des molécules à la cellule : fondements chimiques du vivant, macromolécules, structure cellulaire, métabolisme et division.",
-        "description": "Volume I d’une série de cinq : Fondements moléculaires et cellulaires de la vie. Ce tome couvre les chapitres 1–11 de Biology 2e.\n\nL’édition française comprend le texte intégral des chapitres et leurs exercices, accompagnés d’une séquence vidéo pour chacune de ses figures, intégrée au fil du texte. Trois versions linguistiques sont disponibles — française, espagnole et anglaise — chacune en PDF complet, ou séparément en volume de cours et volume d’exercices.\n\nCe livre s’inspire et s’appuie sur le contenu d’OpenStax Biology 2e (Rice University), disponible librement sous licence Creative Commons Attribution 4.0 International (CC BY 4.0)."
+        "title": "Biologie — Volume I : Fondements moléculaires et cellulaires du vivant",
+        "tagline": "Des atomes à la cellule qui communique : chimie du vivant, macromolécules, structure de la cellule et de sa membrane, métabolisme, respiration, photosynthèse et communication cellulaire.",
+        "description": "Volume I d’une série de cinq : Fondements moléculaires et cellulaires du vivant.\n\nL’édition française comprend le texte intégral des chapitres et leurs exercices, accompagnés d’une séquence vidéo pour chacune de ses figures, intégrée au fil du texte. Trois versions linguistiques sont disponibles — française, espagnole et anglaise — chacune en PDF complet, ou séparément en volume de cours et volume d’exercices.\n\nCe livre s’inspire et s’appuie sur le contenu d’OpenStax Biology 2e (Rice University), disponible librement sous licence Creative Commons Attribution 4.0 International (CC BY 4.0)."
       },
       "en": {
         "slug": "biology-volume-i",
         "title": "Biology — Volume I: Molecular and Cellular Foundations of Life",
-        "tagline": "From molecules to the cell: the chemical foundations of life, macromolecules, cell structure, metabolism and division.",
-        "description": "Volume I of five: Molecular and Cellular Foundations of Life. This volume covers chapters 1–11 of Biology 2e.\n\nThe English edition carries the full text of the chapters and their exercises, together with a video clip for each of its figures, embedded throughout. Three language versions are available — English, French and Spanish — each as a complete PDF, or separately as a course volume and an exercise volume.\n\nThis book is inspired by and builds on the content of OpenStax Biology 2e (Rice University), which is openly available under a Creative Commons Attribution 4.0 International (CC BY 4.0) license."
+        "tagline": "From atoms to the communicating cell: the chemistry of life, macromolecules, cell and membrane structure, metabolism, respiration, photosynthesis and cell communication.",
+        "description": "Volume I of five: Molecular and Cellular Foundations of Life.\n\nThe English edition carries the full text of the chapters and their exercises, together with a video clip for each of its figures, embedded throughout. Three language versions are available — English, French and Spanish — each as a complete PDF, or separately as a course volume and an exercise volume.\n\nThis book is inspired by and builds on the content of OpenStax Biology 2e (Rice University), which is openly available under a Creative Commons Attribution 4.0 International (CC BY 4.0) license."
       },
       "es": {
         "slug": "biologia-volumen-i",
         "title": "Biología — Volumen I: Fundamentos moleculares y celulares de la vida",
-        "tagline": "De las moléculas a la célula: fundamentos químicos de lo vivo, macromoléculas, estructura celular, metabolismo y división.",
-        "description": "Volumen I de una serie de cinco: Fundamentos moleculares y celulares de la vida. Este tomo abarca los capítulos 1–11 de Biology 2e.\n\nLa edición española comprende el texto íntegro de los capítulos y sus ejercicios, con una secuencia de vídeo para cada una de sus figuras, integrada a lo largo del texto. Hay tres versiones lingüísticas disponibles — española, francesa e inglesa — cada una en PDF completo, o por separado en volumen de teoría y volumen de ejercicios.\n\nEste libro se inspira y se apoya en el contenido de OpenStax Biology 2e (Rice University), disponible libremente bajo licencia Creative Commons Reconocimiento 4.0 Internacional (CC BY 4.0)."
+        "tagline": "De los átomos a la célula que se comunica: química de lo vivo, macromoléculas, estructura de la célula y de su membrana, metabolismo, respiración, fotosíntesis y comunicación celular.",
+        "description": "Volumen I de una serie de cinco: Fundamentos moleculares y celulares de la vida.\n\nLa edición española comprende el texto íntegro de los capítulos y sus ejercicios, con una secuencia de vídeo para cada una de sus figuras, integrada a lo largo del texto. Hay tres versiones lingüísticas disponibles — española, francesa e inglesa — cada una en PDF completo, o por separado en volumen de teoría y volumen de ejercicios.\n\nEste libro se inspira y se apoya en el contenido de OpenStax Biology 2e (Rice University), disponible libremente bajo licencia Creative Commons Reconocimiento 4.0 Internacional (CC BY 4.0)."
       }
     },
     {
@@ -74,20 +74,20 @@
       "fr": {
         "slug": "biologie-volume-ii",
         "title": "Biologie — Volume II : Génétique et évolution",
-        "tagline": "De la structure de l’ADN aux mécanismes de la spéciation : hérédité, expression des gènes, biotechnologie et évolution.",
-        "description": "Volume II d’une série de cinq : Génétique et évolution. Ce tome couvre les chapitres 12–18 de Biology 2e.\n\nL’édition française comprend le texte intégral des chapitres et leurs exercices, accompagnés d’une séquence vidéo pour chacune de ses figures, intégrée au fil du texte. Trois versions linguistiques sont disponibles — française, espagnole et anglaise — chacune en PDF complet, ou séparément en volume de cours et volume d’exercices.\n\nCe livre s’inspire et s’appuie sur le contenu d’OpenStax Biology 2e (Rice University), disponible librement sous licence Creative Commons Attribution 4.0 International (CC BY 4.0)."
+        "tagline": "De la molécule d’ADN aux populations : structure et expression des gènes, cycle cellulaire et mitose, méiose et hérédité, génétique moderne, biotechnologie et évolution.",
+        "description": "Volume II d’une série de cinq : Génétique et évolution.\n\nL’édition française comprend le texte intégral des chapitres et leurs exercices, accompagnés d’une séquence vidéo pour chacune de ses figures, intégrée au fil du texte. Trois versions linguistiques sont disponibles — française, espagnole et anglaise — chacune en PDF complet, ou séparément en volume de cours et volume d’exercices.\n\nCe livre s’inspire et s’appuie sur le contenu d’OpenStax Biology 2e (Rice University), disponible librement sous licence Creative Commons Attribution 4.0 International (CC BY 4.0)."
       },
       "en": {
         "slug": "biology-volume-ii",
         "title": "Biology — Volume II: Genetics and Evolution",
-        "tagline": "From the structure of DNA to the mechanisms of speciation: heredity, gene expression, biotechnology and evolution.",
-        "description": "Volume II of five: Genetics and Evolution. This volume covers chapters 12–18 of Biology 2e.\n\nThe English edition carries the full text of the chapters and their exercises, together with a video clip for each of its figures, embedded throughout. Three language versions are available — English, French and Spanish — each as a complete PDF, or separately as a course volume and an exercise volume.\n\nThis book is inspired by and builds on the content of OpenStax Biology 2e (Rice University), which is openly available under a Creative Commons Attribution 4.0 International (CC BY 4.0) license."
+        "tagline": "From the DNA molecule to populations: gene structure and expression, the cell cycle and mitosis, meiosis and heredity, modern genetics, biotechnology and evolution.",
+        "description": "Volume II of five: Genetics and Evolution.\n\nThe English edition carries the full text of the chapters and their exercises, together with a video clip for each of its figures, embedded throughout. Three language versions are available — English, French and Spanish — each as a complete PDF, or separately as a course volume and an exercise volume.\n\nThis book is inspired by and builds on the content of OpenStax Biology 2e (Rice University), which is openly available under a Creative Commons Attribution 4.0 International (CC BY 4.0) license."
       },
       "es": {
         "slug": "biologia-volumen-ii",
         "title": "Biología — Volumen II: Genética y evolución",
-        "tagline": "De la estructura del ADN a los mecanismos de la especiación: herencia, expresión génica, biotecnología y evolución.",
-        "description": "Volumen II de una serie de cinco: Genética y evolución. Este tomo abarca los capítulos 12–18 de Biology 2e.\n\nLa edición española comprende el texto íntegro de los capítulos y sus ejercicios, con una secuencia de vídeo para cada una de sus figuras, integrada a lo largo del texto. Hay tres versiones lingüísticas disponibles — española, francesa e inglesa — cada una en PDF completo, o por separado en volumen de teoría y volumen de ejercicios.\n\nEste libro se inspira y se apoya en el contenido de OpenStax Biology 2e (Rice University), disponible libremente bajo licencia Creative Commons Reconocimiento 4.0 Internacional (CC BY 4.0)."
+        "tagline": "De la molécula de ADN a las poblaciones: estructura y expresión de los genes, ciclo celular y mitosis, meiosis y herencia, genética moderna, biotecnología y evolución.",
+        "description": "Volumen II de una serie de cinco: Genética y evolución.\n\nLa edición española comprende el texto íntegro de los capítulos y sus ejercicios, con una secuencia de vídeo para cada una de sus figuras, integrada a lo largo del texto. Hay tres versiones lingüísticas disponibles — española, francesa e inglesa — cada una en PDF completo, o por separado en volumen de teoría y volumen de ejercicios.\n\nEste libro se inspira y se apoya en el contenido de OpenStax Biology 2e (Rice University), disponible libremente bajo licencia Creative Commons Reconocimiento 4.0 Internacional (CC BY 4.0)."
       }
     },
     {
@@ -96,21 +96,21 @@
       "price": 3900,
       "fr": {
         "slug": "biologie-volume-iii",
-        "title": "Biologie — Volume III : La diversité du vivant",
-        "tagline": "Le panorama des règnes : virus, procaryotes, protistes, champignons, plantes sans graine et à graines, invertébrés et vertébrés.",
-        "description": "Volume III d’une série de cinq : La diversité du vivant. Ce tome couvre les chapitres 19–27 de Biology 2e.\n\nL’édition française comprend le texte intégral des chapitres et leurs exercices, accompagnés d’une séquence vidéo pour chacune de ses figures, intégrée au fil du texte. Trois versions linguistiques sont disponibles — française, espagnole et anglaise — chacune en PDF complet, ou séparément en volume de cours et volume d’exercices.\n\nCe livre s’inspire et s’appuie sur le contenu d’OpenStax Biology 2e (Rice University), disponible librement sous licence Creative Commons Attribution 4.0 International (CC BY 4.0)."
+        "title": "Biologie — Volume III : Microbes, plantes et champignons",
+        "tagline": "Procaryotes, virus et protistes, puis les plantes — de leur diversité à leur structure et à leur reproduction — et enfin les champignons.",
+        "description": "Volume III d’une série de cinq : Microbes, plantes et champignons.\n\nL’édition française comprend le texte intégral des chapitres et leurs exercices, accompagnés d’une séquence vidéo pour chacune de ses figures, intégrée au fil du texte. Trois versions linguistiques sont disponibles — française, espagnole et anglaise — chacune en PDF complet, ou séparément en volume de cours et volume d’exercices.\n\nCe livre s’inspire et s’appuie sur le contenu d’OpenStax Biology 2e (Rice University), disponible librement sous licence Creative Commons Attribution 4.0 International (CC BY 4.0)."
       },
       "en": {
         "slug": "biology-volume-iii",
-        "title": "Biology — Volume III: The Diversity of Life",
-        "tagline": "A survey of the kingdoms: viruses, prokaryotes, protists, fungi, seedless and seed plants, invertebrates and vertebrates.",
-        "description": "Volume III of five: The Diversity of Life. This volume covers chapters 19–27 of Biology 2e.\n\nThe English edition carries the full text of the chapters and their exercises, together with a video clip for each of its figures, embedded throughout. Three language versions are available — English, French and Spanish — each as a complete PDF, or separately as a course volume and an exercise volume.\n\nThis book is inspired by and builds on the content of OpenStax Biology 2e (Rice University), which is openly available under a Creative Commons Attribution 4.0 International (CC BY 4.0) license."
+        "title": "Biology — Volume III: Microbes, Plants and Fungi",
+        "tagline": "Prokaryotes, viruses and protists, then plants — from their diversity to their structure and reproduction — and finally fungi.",
+        "description": "Volume III of five: Microbes, Plants and Fungi.\n\nThe English edition carries the full text of the chapters and their exercises, together with a video clip for each of its figures, embedded throughout. Three language versions are available — English, French and Spanish — each as a complete PDF, or separately as a course volume and an exercise volume.\n\nThis book is inspired by and builds on the content of OpenStax Biology 2e (Rice University), which is openly available under a Creative Commons Attribution 4.0 International (CC BY 4.0) license."
       },
       "es": {
         "slug": "biologia-volumen-iii",
-        "title": "Biología — Volumen III: La diversidad de la vida",
-        "tagline": "El panorama de los reinos: virus, procariotas, protistas, hongos, plantas sin semilla y con semilla, invertebrados y vertebrados.",
-        "description": "Volumen III de una serie de cinco: La diversidad de la vida. Este tomo abarca los capítulos 19–27 de Biology 2e.\n\nLa edición española comprende el texto íntegro de los capítulos y sus ejercicios, con una secuencia de vídeo para cada una de sus figuras, integrada a lo largo del texto. Hay tres versiones lingüísticas disponibles — española, francesa e inglesa — cada una en PDF completo, o por separado en volumen de teoría y volumen de ejercicios.\n\nEste libro se inspira y se apoya en el contenido de OpenStax Biology 2e (Rice University), disponible libremente bajo licencia Creative Commons Reconocimiento 4.0 Internacional (CC BY 4.0)."
+        "title": "Biología — Volumen III: Microbios, plantas y hongos",
+        "tagline": "Procariotas, virus y protistas; luego las plantas —de su diversidad a su estructura y su reproducción— y, por último, los hongos.",
+        "description": "Volumen III de una serie de cinco: Microbios, plantas y hongos.\n\nLa edición española comprende el texto íntegro de los capítulos y sus ejercicios, con una secuencia de vídeo para cada una de sus figuras, integrada a lo largo del texto. Hay tres versiones lingüísticas disponibles — española, francesa e inglesa — cada una en PDF completo, o por separado en volumen de teoría y volumen de ejercicios.\n\nEste libro se inspira y se apoya en el contenido de OpenStax Biology 2e (Rice University), disponible libremente bajo licencia Creative Commons Reconocimiento 4.0 Internacional (CC BY 4.0)."
       }
     },
     {
@@ -119,21 +119,21 @@
       "price": 3900,
       "fr": {
         "slug": "biologie-volume-iv",
-        "title": "Biologie — Volume IV : Forme et fonction",
-        "tagline": "Le volume le plus dense : structure et reproduction des plantes, puis les onze grands systèmes du corps animal, du digestif à l’immunitaire.",
-        "description": "Volume IV d’une série de cinq : Forme et fonction. Ce tome couvre les chapitres 28–40 de Biology 2e.\n\nL’édition française comprend le texte intégral des chapitres et leurs exercices, accompagnés d’une séquence vidéo pour chacune de ses figures, intégrée au fil du texte. Trois versions linguistiques sont disponibles — française, espagnole et anglaise — chacune en PDF complet, ou séparément en volume de cours et volume d’exercices.\n\nCe livre s’inspire et s’appuie sur le contenu d’OpenStax Biology 2e (Rice University), disponible librement sous licence Creative Commons Attribution 4.0 International (CC BY 4.0)."
+        "title": "Biologie — Volume IV : Les animaux : diversité, forme et fonction",
+        "tagline": "Le volume le plus dense : la diversité animale, des invertébrés aux vertébrés, puis le fonctionnement du corps — circulation, respiration, nutrition, excrétion, immunité, systèmes nerveux et sensoriels, mouvement, hormones et reproduction.",
+        "description": "Volume IV d’une série de cinq : Les animaux : diversité, forme et fonction.\n\nL’édition française comprend le texte intégral des chapitres et leurs exercices, accompagnés d’une séquence vidéo pour chacune de ses figures, intégrée au fil du texte. Trois versions linguistiques sont disponibles — française, espagnole et anglaise — chacune en PDF complet, ou séparément en volume de cours et volume d’exercices.\n\nCe livre s’inspire et s’appuie sur le contenu d’OpenStax Biology 2e (Rice University), disponible librement sous licence Creative Commons Attribution 4.0 International (CC BY 4.0)."
       },
       "en": {
         "slug": "biology-volume-iv",
-        "title": "Biology — Volume IV: Form and Function",
-        "tagline": "The largest volume: plant structure and reproduction, then the eleven major systems of the animal body, from digestive to immune.",
-        "description": "Volume IV of five: Form and Function. This volume covers chapters 28–40 of Biology 2e.\n\nThe English edition carries the full text of the chapters and their exercises, together with a video clip for each of its figures, embedded throughout. Three language versions are available — English, French and Spanish — each as a complete PDF, or separately as a course volume and an exercise volume.\n\nThis book is inspired by and builds on the content of OpenStax Biology 2e (Rice University), which is openly available under a Creative Commons Attribution 4.0 International (CC BY 4.0) license."
+        "title": "Biology — Volume IV: Animals: Diversity, Form and Function",
+        "tagline": "The largest volume: animal diversity, from invertebrates to vertebrates, then how the body works — circulation, respiration, nutrition, excretion, immunity, nervous and sensory systems, movement, hormones and reproduction.",
+        "description": "Volume IV of five: Animals: Diversity, Form and Function.\n\nThe English edition carries the full text of the chapters and their exercises, together with a video clip for each of its figures, embedded throughout. Three language versions are available — English, French and Spanish — each as a complete PDF, or separately as a course volume and an exercise volume.\n\nThis book is inspired by and builds on the content of OpenStax Biology 2e (Rice University), which is openly available under a Creative Commons Attribution 4.0 International (CC BY 4.0) license."
       },
       "es": {
         "slug": "biologia-volumen-iv",
-        "title": "Biología — Volumen IV: Forma y función",
-        "tagline": "El volumen más extenso: estructura y reproducción de las plantas, y los once grandes sistemas del cuerpo animal, del digestivo al inmunitario.",
-        "description": "Volumen IV de una serie de cinco: Forma y función. Este tomo abarca los capítulos 28–40 de Biology 2e.\n\nLa edición española comprende el texto íntegro de los capítulos y sus ejercicios, con una secuencia de vídeo para cada una de sus figuras, integrada a lo largo del texto. Hay tres versiones lingüísticas disponibles — española, francesa e inglesa — cada una en PDF completo, o por separado en volumen de teoría y volumen de ejercicios.\n\nEste libro se inspira y se apoya en el contenido de OpenStax Biology 2e (Rice University), disponible libremente bajo licencia Creative Commons Reconocimiento 4.0 Internacional (CC BY 4.0)."
+        "title": "Biología — Volumen IV: Los animales: diversidad, forma y función",
+        "tagline": "El volumen más extenso: la diversidad animal, de los invertebrados a los vertebrados, y luego el funcionamiento del cuerpo —circulación, respiración, nutrición, excreción, inmunidad, sistemas nervioso y sensorial, movimiento, hormonas y reproducción.",
+        "description": "Volumen IV de una serie de cinco: Los animales: diversidad, forma y función.\n\nLa edición española comprende el texto íntegro de los capítulos y sus ejercicios, con una secuencia de vídeo para cada una de sus figuras, integrada a lo largo del texto. Hay tres versiones lingüísticas disponibles — española, francesa e inglesa — cada una en PDF completo, o por separado en volumen de teoría y volumen de ejercicios.\n\nEste libro se inspira y se apoya en el contenido de OpenStax Biology 2e (Rice University), disponible libremente bajo licencia Creative Commons Reconocimiento 4.0 Internacional (CC BY 4.0)."
       }
     },
     {
@@ -143,20 +143,20 @@
       "fr": {
         "slug": "biologie-volume-v",
         "title": "Biologie — Volume V : Écologie",
-        "tagline": "Des populations aux écosystèmes : dynamique des communautés, flux d’énergie, cycles biogéochimiques et biologie de la conservation.",
-        "description": "Volume V d’une série de cinq : Écologie. Ce tome couvre les chapitres 41–44 de Biology 2e.\n\nL’édition française comprend le texte intégral des chapitres et leurs exercices, accompagnés d’une séquence vidéo pour chacune de ses figures, intégrée au fil du texte. Trois versions linguistiques sont disponibles — française, espagnole et anglaise — chacune en PDF complet, ou séparément en volume de cours et volume d’exercices.\n\nCe livre s’inspire et s’appuie sur le contenu d’OpenStax Biology 2e (Rice University), disponible librement sous licence Creative Commons Attribution 4.0 International (CC BY 4.0)."
+        "tagline": "De la biosphère aux écosystèmes : écologie des populations et des communautés, flux d’énergie, cycles biogéochimiques et biologie de la conservation.",
+        "description": "Volume V d’une série de cinq : Écologie.\n\nL’édition française comprend le texte intégral des chapitres et leurs exercices, accompagnés d’une séquence vidéo pour chacune de ses figures, intégrée au fil du texte. Trois versions linguistiques sont disponibles — française, espagnole et anglaise — chacune en PDF complet, ou séparément en volume de cours et volume d’exercices.\n\nCe livre s’inspire et s’appuie sur le contenu d’OpenStax Biology 2e (Rice University), disponible librement sous licence Creative Commons Attribution 4.0 International (CC BY 4.0)."
       },
       "en": {
         "slug": "biology-volume-v",
         "title": "Biology — Volume V: Ecology",
-        "tagline": "From populations to ecosystems: community dynamics, energy flows, biogeochemical cycles and conservation biology.",
-        "description": "Volume V of five: Ecology. This volume covers chapters 41–44 of Biology 2e.\n\nThe English edition carries the full text of the chapters and their exercises, together with a video clip for each of its figures, embedded throughout. Three language versions are available — English, French and Spanish — each as a complete PDF, or separately as a course volume and an exercise volume.\n\nThis book is inspired by and builds on the content of OpenStax Biology 2e (Rice University), which is openly available under a Creative Commons Attribution 4.0 International (CC BY 4.0) license."
+        "tagline": "From the biosphere to ecosystems: population and community ecology, energy flow, biogeochemical cycles and conservation biology.",
+        "description": "Volume V of five: Ecology.\n\nThe English edition carries the full text of the chapters and their exercises, together with a video clip for each of its figures, embedded throughout. Three language versions are available — English, French and Spanish — each as a complete PDF, or separately as a course volume and an exercise volume.\n\nThis book is inspired by and builds on the content of OpenStax Biology 2e (Rice University), which is openly available under a Creative Commons Attribution 4.0 International (CC BY 4.0) license."
       },
       "es": {
         "slug": "biologia-volumen-v",
         "title": "Biología — Volumen V: Ecología",
-        "tagline": "De las poblaciones a los ecosistemas: dinámica de las comunidades, flujos de energía, ciclos biogeoquímicos y biología de la conservación.",
-        "description": "Volumen V de una serie de cinco: Ecología. Este tomo abarca los capítulos 41–44 de Biology 2e.\n\nLa edición española comprende el texto íntegro de los capítulos y sus ejercicios, con una secuencia de vídeo para cada una de sus figuras, integrada a lo largo del texto. Hay tres versiones lingüísticas disponibles — española, francesa e inglesa — cada una en PDF completo, o por separado en volumen de teoría y volumen de ejercicios.\n\nEste libro se inspira y se apoya en el contenido de OpenStax Biology 2e (Rice University), disponible libremente bajo licencia Creative Commons Reconocimiento 4.0 Internacional (CC BY 4.0)."
+        "tagline": "De la biosfera a los ecosistemas: ecología de poblaciones y de comunidades, flujo de energía, ciclos biogeoquímicos y biología de la conservación.",
+        "description": "Volumen V de una serie de cinco: Ecología.\n\nLa edición española comprende el texto íntegro de los capítulos y sus ejercicios, con una secuencia de vídeo para cada una de sus figuras, integrada a lo largo del texto. Hay tres versiones lingüísticas disponibles — española, francesa e inglesa — cada una en PDF completo, o por separado en volumen de teoría y volumen de ejercicios.\n\nEste libro se inspira y se apoya en el contenido de OpenStax Biology 2e (Rice University), disponible libremente bajo licencia Creative Commons Reconocimiento 4.0 Internacional (CC BY 4.0)."
       }
     }
   ]
