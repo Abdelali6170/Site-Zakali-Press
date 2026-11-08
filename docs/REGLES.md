@@ -505,6 +505,13 @@ acheteurs : leurs liens mènent au fichier.
 > **Pourquoi** — un bouton qui ouvre le fichier vidéo donne le lecteur natif du
 > navigateur, avec son bouton d'enregistrement : la part offerte se récupérerait
 > d'un clic.
+>
+> **Exception admise** — les **QR codes**, gravés dans l'image de la page par
+> l'atelier, ne se réécrivent pas : dans un extrait comme dans un PDF complet,
+> ils mènent au fichier vidéo (`/contenu/<clef d'œuvre>/<langue>/…`). Le lecteur
+> d'un extrait peut donc enregistrer les vidéos du chapitre offert. L'éditeur l'a
+> accepté le 8 novembre 2026 ; les vidéos réservées restent protégées, la porte
+> les refuse sans droit.
 
 ### 6.6 — Les masters de l'éditeur ne sont jamais écrasés
 
