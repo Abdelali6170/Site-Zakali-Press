@@ -27,6 +27,7 @@
  *   html/<nom>-Volume-<ROMAIN>/       le volume anglais
  *   html/<nom>-Volume-<ROMAIN>-FR/    le meme, en francais
  *   html/<nom>-Volume-<ROMAIN>-ES/    le meme, en espagnol
+ *     …/covers/[<langue>/]<image>.png   sa couverture, une seule
  *   media/{En,Fr,Es}/<sorte>/chNN/    langue capitalisee
  *   <nom>-Volume-<ROMAIN>[-FR|-ES][-suffixe].pdf   a la racine
  *   extraits/<nom>-Volume-<ROMAIN>[-FR|-ES]-Extrait.pdf   les extraits gratuits
@@ -305,7 +306,7 @@ function planifierCouverture(
     laisses.push(`${path.relative(racine, dossierActuel)} — aucune couverture trouvee`);
     return;
   }
-  const images = fs.readdirSync(covers).filter((n) => n.toLowerCase().endsWith('.png'));
+  const images = imagesDeCouverture(covers);
   if (images.length !== 1) {
     laisses.push(
       `${path.relative(racine, covers)} — ${images.length} images, il en faut une seule`,
@@ -319,6 +320,21 @@ function planifierCouverture(
     vers,
     pourquoi: `couverture du volume ${volume}, ${langue} — l’original reste ou la page l’appelle`,
   });
+}
+
+/**
+ * Les images de `covers/`, relatives a lui. La livraison du 8 novembre 2026 les
+ * range un cran plus bas, sous un dossier de langue a la casse libre
+ * (`covers/En/`, `covers/fr/`) : on y descend quand la racine n'en a aucune.
+ */
+function imagesDeCouverture(covers: string): string[] {
+  const png = (dossier: string) => fs.readdirSync(dossier).filter((n) => n.toLowerCase().endsWith('.png'));
+  const aLaRacine = png(covers);
+  if (aLaRacine.length > 0) return aLaRacine;
+  return fs
+    .readdirSync(covers, { withFileTypes: true })
+    .filter((entree) => entree.isDirectory())
+    .flatMap((entree) => png(path.join(covers, entree.name)).map((n) => path.join(entree.name, n)));
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
