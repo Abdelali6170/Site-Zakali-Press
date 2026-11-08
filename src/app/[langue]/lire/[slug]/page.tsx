@@ -145,7 +145,7 @@ function ChapitreReserve({ langue, detail, rang }: { langue: Langue; detail: Det
             <p className="reserve-message">{t('reserve.message', { volume: detail.titre })}</p>
 
             <p className="carte-mesures">
-              {t('catalogue.chapitres', { n: detail.chapitres.length })}
+              {t('catalogue.chapitres', { n: detail.nombreDeChapitres })}
               {detail.formats.video && detail.figures > 0 && (
                 <> · {t('catalogue.figures', { n: detail.figures })}</>
               )}

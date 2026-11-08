@@ -212,6 +212,10 @@ classe mais pas la même structure : ils sont écartés.
 `chapter_31a` et `chapter_31b` sont **deux chapitres distincts** — mais ils
 partagent un seul dossier de médias, `ch31`.
 
+Ce sont deux lignes du sommaire, chacune lisible à son rang. Le nombre de
+chapitres qu'annonce un volume compte en revanche **les numéros distincts** :
+les deux parties d'un chapitre n'en font qu'un.
+
 > **Pourquoi** — additionner les figures des chapitres donnait 150 figures à un
 > volume qui en a 137 : le total d'un volume compte chaque figure une fois.
 > Depuis la règle 3.5, chaque partie ne compte d'ailleurs que les figures que sa

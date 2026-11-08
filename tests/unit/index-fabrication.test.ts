@@ -12,7 +12,14 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 import { fabriquerIndex } from '@/index/fabriquer';
-import { chargerIndex, entreeDe, ficheDe, VERSION_DE_L_INDEX, type Index } from '@/index/index';
+import {
+  chargerIndex,
+  entreeDe,
+  ficheDe,
+  nombreDeChapitres,
+  VERSION_DE_L_INDEX,
+  type Index,
+} from '@/index/index';
 import { monterLeQuaiDEssai, type QuaiDEssai } from '../aides/quai-essai';
 
 let quai: QuaiDEssai;
@@ -189,6 +196,14 @@ describe('regle 2.3 — le suffixe de lettre fait partie de l’identite d’un 
     expect(du3().reduce((a, c) => a + c.figures, 0)).toBe(6);
     // Les 3 de `ch03`, une fois, et les 2 du chapitre fondu (regle 3.5).
     expect(fiche().figures).toBe(5);
+  });
+
+  it('et un seul chapitre annonce : trois lignes de sommaire, deux chapitres', () => {
+    expect(fiche().chapitres).toHaveLength(3);
+    expect(nombreDeChapitres(fiche().chapitres)).toBe(2);
+    // Un chapitre sans numero compte pour lui-meme.
+    const simple = index.fiches.find((f) => f.ouvrage === 'essai-simple')!;
+    expect(nombreDeChapitres(simple.chapitres)).toBe(3);
   });
 });
 

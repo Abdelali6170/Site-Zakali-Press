@@ -12,7 +12,7 @@
  * rien, si l'oeuvre n'existe pas dans cette langue.
  */
 
-import type { ChapitreDeFiche, Fiche } from '@/index/index';
+import { nombreDeChapitres, type ChapitreDeFiche, type Fiche } from '@/index/index';
 import { langue as decrire, type Langue } from '@/i18n/langues';
 import type { Portee } from '@/ouvrages/manifeste';
 import { formaterPrix } from '@/ouvrages/prix';
@@ -36,6 +36,8 @@ export type DetailDuVolume = {
   sommaire: string;
   licence: string | null;
   chapitres: ChapitreDeFiche[];
+  /** Ce que le volume annonce : deux parties d'un chapitre en font un (regle 2.3). */
+  nombreDeChapitres: number;
   /** Le rang du premier chapitre offert, a partir de 1 : la porte d'entree du lecteur. */
   premierOffert: number | null;
   figures: number;
@@ -111,6 +113,7 @@ export function detailDuVolume(fiches: readonly Fiche[], langue: Langue, slug: s
       sommaire: fiche.sommaire,
       licence,
       chapitres: fiche.chapitres,
+      nombreDeChapitres: nombreDeChapitres(fiche.chapitres),
       premierOffert: rangDuPremierOffert(fiche.chapitres),
       figures: fiche.figures,
       formats: fiche.formats,

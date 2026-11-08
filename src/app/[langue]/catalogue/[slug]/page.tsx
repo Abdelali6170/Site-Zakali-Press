@@ -168,9 +168,9 @@ export default async function FicheDuVolume(proprietes: Proprietes) {
           <h2>{t('fiche.dansCeVolume')}</h2>
           <ul className="fiche-chiffres">
             <li>
-              {detail.chapitres.length === 1
+              {detail.nombreDeChapitres === 1
                 ? t('catalogue.chapitre')
-                : t('catalogue.chapitres', { n: detail.chapitres.length })}
+                : t('catalogue.chapitres', { n: detail.nombreDeChapitres })}
             </li>
             {detail.formats.video && detail.figures > 0 && (
               <li>{t('catalogue.figures', { n: detail.figures })}</li>

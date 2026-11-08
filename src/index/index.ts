@@ -147,6 +147,23 @@ export function entreeDe(charge: IndexCharge, adresse: string): EntreeDIndex | u
   return charge.parAdresse.get(adresse);
 }
 
+/**
+ * Combien de chapitres un volume annonce (regle 2.3).
+ *
+ * `chapter_31a` et `chapter_31b` sont deux lignes du sommaire, mais les deux
+ * parties d'UN chapitre : elles partagent leur numero. Un chapitre sans numero
+ * compte pour lui-meme. Le rang d'une ligne, lui, reste celui du sommaire.
+ */
+export function nombreDeChapitres(chapitres: readonly ChapitreDeFiche[]): number {
+  const numeros = new Set<number>();
+  let sansNumero = 0;
+  for (const chapitre of chapitres) {
+    if (chapitre.numero === null) sansNumero += 1;
+    else numeros.add(chapitre.numero);
+  }
+  return numeros.size + sansNumero;
+}
+
 /** La fiche d'une edition, depuis son identifiant d'adresse. */
 export function ficheDe(charge: IndexCharge, langue: Langue, slug: string): Fiche | undefined {
   return charge.parSlug.get(`${langue}/${slug}`);

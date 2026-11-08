@@ -16,7 +16,7 @@
  * rend testable sur les ouvrages d'essai.
  */
 
-import type { Fiche } from '@/index/index';
+import { nombreDeChapitres, type Fiche } from '@/index/index';
 import type { Langue } from '@/i18n/langues';
 import type { Portee } from '@/ouvrages/manifeste';
 import { formaterPrix } from '@/ouvrages/prix';
@@ -106,7 +106,7 @@ export function vitrine(
       prix: formaterPrix(fiche.prix, fiche.devise, langue),
       couverture: fiche.couverture,
       sommaire: fiche.sommaire,
-      chapitres: fiche.chapitres.length,
+      chapitres: nombreDeChapitres(fiche.chapitres),
       figures: fiche.figures,
       formats: fiche.formats,
     });
