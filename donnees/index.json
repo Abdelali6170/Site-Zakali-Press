@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "fabriqueLe": "2026-11-08T13:19:41.661Z",
+  "fabriqueLe": "2026-11-10T17:03:46.540Z",
   "fiches": [
     {
       "clefDOeuvre": "biology-2e-vol-1",
@@ -112,7 +112,7 @@
         {
           "adresse": "biology-2e-vol-1/fr/pdf/Biology-2e-Volume-I-FR-Cours.pdf",
           "nom": "Biology-2e-Volume-I-FR-Cours.pdf",
-          "octets": 50687881
+          "octets": 51015026
         },
         {
           "adresse": "biology-2e-vol-1/fr/pdf/Biology-2e-Volume-I-FR-Exercices.pdf",
@@ -122,13 +122,13 @@
         {
           "adresse": "biology-2e-vol-1/fr/pdf/Biology-2e-Volume-I-FR.pdf",
           "nom": "Biology-2e-Volume-I-FR.pdf",
-          "octets": 51559037
+          "octets": 51886941
         }
       ],
       "extrait": {
         "adresse": "biology-2e-vol-1/fr/extrait.pdf",
         "nom": "biologie-volume-i-extrait.pdf",
-        "octets": 12169214
+        "octets": 12196250
       }
     },
     {
@@ -241,7 +241,7 @@
         {
           "adresse": "biology-2e-vol-1/en/pdf/Biology-2e-Volume-I-Cours.pdf",
           "nom": "Biology-2e-Volume-I-Cours.pdf",
-          "octets": 49928381
+          "octets": 50227363
         },
         {
           "adresse": "biology-2e-vol-1/en/pdf/Biology-2e-Volume-I-Exercices.pdf",
@@ -251,13 +251,13 @@
         {
           "adresse": "biology-2e-vol-1/en/pdf/Biology-2e-Volume-I.pdf",
           "nom": "Biology-2e-Volume-I.pdf",
-          "octets": 50718256
+          "octets": 51017603
         }
       ],
       "extrait": {
         "adresse": "biology-2e-vol-1/en/extrait.pdf",
         "nom": "biology-volume-i-extrait.pdf",
-        "octets": 12101987
+        "octets": 12124996
       }
     },
     {
@@ -370,7 +370,7 @@
         {
           "adresse": "biology-2e-vol-1/es/pdf/Biology-2e-Volume-I-ES-Curso.pdf",
           "nom": "Biology-2e-Volume-I-ES-Curso.pdf",
-          "octets": 50624215
+          "octets": 50952226
         },
         {
           "adresse": "biology-2e-vol-1/es/pdf/Biology-2e-Volume-I-ES-Ejercicios.pdf",
@@ -380,13 +380,13 @@
         {
           "adresse": "biology-2e-vol-1/es/pdf/Biology-2e-Volume-I-ES.pdf",
           "nom": "Biology-2e-Volume-I-ES.pdf",
-          "octets": 51487203
+          "octets": 51815560
         }
       ],
       "extrait": {
         "adresse": "biology-2e-vol-1/es/extrait.pdf",
         "nom": "biologia-volumen-i-extrait.pdf",
-        "octets": 12160075
+        "octets": 12187556
       }
     },
     {
@@ -483,7 +483,7 @@
         {
           "adresse": "biology-2e-vol-2/fr/pdf/Biology-2e-Volume-II-FR-Cours.pdf",
           "nom": "Biology-2e-Volume-II-FR-Cours.pdf",
-          "octets": 38245216
+          "octets": 38383669
         },
         {
           "adresse": "biology-2e-vol-2/fr/pdf/Biology-2e-Volume-II-FR-Exercices.pdf",
@@ -493,13 +493,13 @@
         {
           "adresse": "biology-2e-vol-2/fr/pdf/Biology-2e-Volume-II-FR.pdf",
           "nom": "Biology-2e-Volume-II-FR.pdf",
-          "octets": 39162539
+          "octets": 39301047
         }
       ],
       "extrait": {
         "adresse": "biology-2e-vol-2/fr/extrait.pdf",
         "nom": "biologie-volume-ii-extrait.pdf",
-        "octets": 12031601
+        "octets": 12050042
       }
     },
     {
@@ -596,7 +596,7 @@
         {
           "adresse": "biology-2e-vol-2/en/pdf/Biology-2e-Volume-II-Cours.pdf",
           "nom": "Biology-2e-Volume-II-Cours.pdf",
-          "octets": 37675498
+          "octets": 37817010
         },
         {
           "adresse": "biology-2e-vol-2/en/pdf/Biology-2e-Volume-II-Exercices.pdf",
@@ -606,13 +606,13 @@
         {
           "adresse": "biology-2e-vol-2/en/pdf/Biology-2e-Volume-II.pdf",
           "nom": "Biology-2e-Volume-II.pdf",
-          "octets": 38515448
+          "octets": 38657339
         }
       ],
       "extrait": {
         "adresse": "biology-2e-vol-2/en/extrait.pdf",
         "nom": "biology-volume-ii-extrait.pdf",
-        "octets": 11982876
+        "octets": 12001953
       }
     },
     {
@@ -709,7 +709,7 @@
         {
           "adresse": "biology-2e-vol-2/es/pdf/Biology-2e-Volume-II-ES-Curso.pdf",
           "nom": "Biology-2e-Volume-II-ES-Curso.pdf",
-          "octets": 38270681
+          "octets": 38412332
         },
         {
           "adresse": "biology-2e-vol-2/es/pdf/Biology-2e-Volume-II-ES-Ejercicios.pdf",
@@ -719,13 +719,13 @@
         {
           "adresse": "biology-2e-vol-2/es/pdf/Biology-2e-Volume-II-ES.pdf",
           "nom": "Biology-2e-Volume-II-ES.pdf",
-          "octets": 39177134
+          "octets": 39318885
         }
       ],
       "extrait": {
         "adresse": "biology-2e-vol-2/es/extrait.pdf",
         "nom": "biologia-volumen-ii-extrait.pdf",
-        "octets": 12042591
+        "octets": 12061807
       }
     },
     {
@@ -830,7 +830,7 @@
         {
           "adresse": "biology-2e-vol-3/fr/pdf/Biology-2e-Volume-III-FR-Cours.pdf",
           "nom": "Biology-2e-Volume-III-FR-Cours.pdf",
-          "octets": 42496444
+          "octets": 42649004
         },
         {
           "adresse": "biology-2e-vol-3/fr/pdf/Biology-2e-Volume-III-FR-Exercices.pdf",
@@ -840,13 +840,13 @@
         {
           "adresse": "biology-2e-vol-3/fr/pdf/Biology-2e-Volume-III-FR.pdf",
           "nom": "Biology-2e-Volume-III-FR.pdf",
-          "octets": 43396357
+          "octets": 43547912
         }
       ],
       "extrait": {
         "adresse": "biology-2e-vol-3/fr/extrait.pdf",
         "nom": "biologie-volume-iii-extrait.pdf",
-        "octets": 12631954
+        "octets": 12648511
       }
     },
     {
@@ -951,7 +951,7 @@
         {
           "adresse": "biology-2e-vol-3/en/pdf/Biology-2e-Volume-III-Cours.pdf",
           "nom": "Biology-2e-Volume-III-Cours.pdf",
-          "octets": 41577361
+          "octets": 41734419
         },
         {
           "adresse": "biology-2e-vol-3/en/pdf/Biology-2e-Volume-III-Exercices.pdf",
@@ -961,13 +961,13 @@
         {
           "adresse": "biology-2e-vol-3/en/pdf/Biology-2e-Volume-III.pdf",
           "nom": "Biology-2e-Volume-III.pdf",
-          "octets": 42371003
+          "octets": 42529005
         }
       ],
       "extrait": {
         "adresse": "biology-2e-vol-3/en/extrait.pdf",
         "nom": "biology-volume-iii-extrait.pdf",
-        "octets": 12531231
+        "octets": 12550451
       }
     },
     {
@@ -1072,7 +1072,7 @@
         {
           "adresse": "biology-2e-vol-3/es/pdf/Biology-2e-Volume-III-ES-Curso.pdf",
           "nom": "Biology-2e-Volume-III-ES-Curso.pdf",
-          "octets": 42441359
+          "octets": 42591504
         },
         {
           "adresse": "biology-2e-vol-3/es/pdf/Biology-2e-Volume-III-ES-Ejercicios.pdf",
@@ -1082,13 +1082,13 @@
         {
           "adresse": "biology-2e-vol-3/es/pdf/Biology-2e-Volume-III-ES.pdf",
           "nom": "Biology-2e-Volume-III-ES.pdf",
-          "octets": 43315672
+          "octets": 43464718
         }
       ],
       "extrait": {
         "adresse": "biology-2e-vol-3/es/extrait.pdf",
         "nom": "biologia-volumen-iii-extrait.pdf",
-        "octets": 12604244
+        "octets": 12621105
       }
     },
     {
@@ -1249,7 +1249,7 @@
         {
           "adresse": "biology-2e-vol-4/fr/pdf/Biology-2e-Volume-IV-FR-Cours.pdf",
           "nom": "Biology-2e-Volume-IV-FR-Cours.pdf",
-          "octets": 72432036
+          "octets": 72869638
         },
         {
           "adresse": "biology-2e-vol-4/fr/pdf/Biology-2e-Volume-IV-FR-Exercices.pdf",
@@ -1259,13 +1259,13 @@
         {
           "adresse": "biology-2e-vol-4/fr/pdf/Biology-2e-Volume-IV-FR.pdf",
           "nom": "Biology-2e-Volume-IV-FR.pdf",
-          "octets": 74146518
+          "octets": 74584593
         }
       ],
       "extrait": {
         "adresse": "biology-2e-vol-4/fr/extrait.pdf",
         "nom": "biologie-volume-iv-extrait.pdf",
-        "octets": 12520133
+        "octets": 12538250
       }
     },
     {
@@ -1426,7 +1426,7 @@
         {
           "adresse": "biology-2e-vol-4/en/pdf/Biology-2e-Volume-IV-Cours.pdf",
           "nom": "Biology-2e-Volume-IV-Cours.pdf",
-          "octets": 70753856
+          "octets": 71185631
         },
         {
           "adresse": "biology-2e-vol-4/en/pdf/Biology-2e-Volume-IV-Exercices.pdf",
@@ -1436,13 +1436,13 @@
         {
           "adresse": "biology-2e-vol-4/en/pdf/Biology-2e-Volume-IV.pdf",
           "nom": "Biology-2e-Volume-IV.pdf",
-          "octets": 72301108
+          "octets": 72733101
         }
       ],
       "extrait": {
         "adresse": "biology-2e-vol-4/en/extrait.pdf",
         "nom": "biology-volume-iv-extrait.pdf",
-        "octets": 12429523
+        "octets": 12448418
       }
     },
     {
@@ -1603,7 +1603,7 @@
         {
           "adresse": "biology-2e-vol-4/es/pdf/Biology-2e-Volume-IV-ES-Curso.pdf",
           "nom": "Biology-2e-Volume-IV-ES-Curso.pdf",
-          "octets": 72468142
+          "octets": 72901408
         },
         {
           "adresse": "biology-2e-vol-4/es/pdf/Biology-2e-Volume-IV-ES-Ejercicios.pdf",
@@ -1613,13 +1613,13 @@
         {
           "adresse": "biology-2e-vol-4/es/pdf/Biology-2e-Volume-IV-ES.pdf",
           "nom": "Biology-2e-Volume-IV-ES.pdf",
-          "octets": 74178791
+          "octets": 74612608
         }
       ],
       "extrait": {
         "adresse": "biology-2e-vol-4/es/extrait.pdf",
         "nom": "biologia-volumen-iv-extrait.pdf",
-        "octets": 12516816
+        "octets": 12534481
       }
     },
     {
@@ -1692,7 +1692,7 @@
         {
           "adresse": "biology-2e-vol-5/fr/pdf/Biology-2e-Volume-V-FR-Cours.pdf",
           "nom": "Biology-2e-Volume-V-FR-Cours.pdf",
-          "octets": 29907869
+          "octets": 30051892
         },
         {
           "adresse": "biology-2e-vol-5/fr/pdf/Biology-2e-Volume-V-FR-Exercices.pdf",
@@ -1702,13 +1702,13 @@
         {
           "adresse": "biology-2e-vol-5/fr/pdf/Biology-2e-Volume-V-FR.pdf",
           "nom": "Biology-2e-Volume-V-FR.pdf",
-          "octets": 30332003
+          "octets": 30476506
         }
       ],
       "extrait": {
         "adresse": "biology-2e-vol-5/fr/extrait.pdf",
         "nom": "biologie-volume-v-extrait.pdf",
-        "octets": 13086777
+        "octets": 13123032
       }
     },
     {
@@ -1781,7 +1781,7 @@
         {
           "adresse": "biology-2e-vol-5/en/pdf/Biology-2e-Volume-V-Cours.pdf",
           "nom": "Biology-2e-Volume-V-Cours.pdf",
-          "octets": 29372536
+          "octets": 29526332
         },
         {
           "adresse": "biology-2e-vol-5/en/pdf/Biology-2e-Volume-V-Exercices.pdf",
@@ -1791,13 +1791,13 @@
         {
           "adresse": "biology-2e-vol-5/en/pdf/Biology-2e-Volume-V.pdf",
           "nom": "Biology-2e-Volume-V.pdf",
-          "octets": 29750639
+          "octets": 29904049
         }
       ],
       "extrait": {
         "adresse": "biology-2e-vol-5/en/extrait.pdf",
         "nom": "biology-volume-v-extrait.pdf",
-        "octets": 12962959
+        "octets": 13001353
       }
     },
     {
@@ -1870,7 +1870,7 @@
         {
           "adresse": "biology-2e-vol-5/es/pdf/Biology-2e-Volume-V-ES-Curso.pdf",
           "nom": "Biology-2e-Volume-V-ES-Curso.pdf",
-          "octets": 29926843
+          "octets": 30067236
         },
         {
           "adresse": "biology-2e-vol-5/es/pdf/Biology-2e-Volume-V-ES-Ejercicios.pdf",
@@ -1880,13 +1880,13 @@
         {
           "adresse": "biology-2e-vol-5/es/pdf/Biology-2e-Volume-V-ES.pdf",
           "nom": "Biology-2e-Volume-V-ES.pdf",
-          "octets": 30342196
+          "octets": 30483259
         }
       ],
       "extrait": {
         "adresse": "biology-2e-vol-5/es/extrait.pdf",
         "nom": "biologia-volumen-v-extrait.pdf",
-        "octets": 13084455
+        "octets": 13119842
       }
     }
   ],
@@ -2672,7 +2672,7 @@
       "adresse": "biology-2e-vol-1/en/extrait.pdf",
       "fichier": "extraits/biology-2e/vol-1/en.pdf",
       "origine": "derive",
-      "octets": 12101987,
+      "octets": 12124996,
       "sorte": "extrait",
       "acces": "offert"
     },
@@ -3960,7 +3960,7 @@
     {
       "adresse": "biology-2e-vol-1/en/pdf/Biology-2e-Volume-I-Cours.pdf",
       "fichier": "biology-2e/vol-1/pdf/en/Biology-2e-Volume-I-Cours.pdf",
-      "octets": 49928381,
+      "octets": 50227363,
       "sorte": "pdf",
       "acces": "reserve"
     },
@@ -3974,7 +3974,7 @@
     {
       "adresse": "biology-2e-vol-1/en/pdf/Biology-2e-Volume-I.pdf",
       "fichier": "biology-2e/vol-1/pdf/en/Biology-2e-Volume-I.pdf",
-      "octets": 50718256,
+      "octets": 51017603,
       "sorte": "pdf",
       "acces": "reserve"
     },
@@ -4913,7 +4913,7 @@
       "adresse": "biology-2e-vol-1/es/extrait.pdf",
       "fichier": "extraits/biology-2e/vol-1/es.pdf",
       "origine": "derive",
-      "octets": 12160075,
+      "octets": 12187556,
       "sorte": "extrait",
       "acces": "offert"
     },
@@ -6201,7 +6201,7 @@
     {
       "adresse": "biology-2e-vol-1/es/pdf/Biology-2e-Volume-I-ES-Curso.pdf",
       "fichier": "biology-2e/vol-1/pdf/es/Biology-2e-Volume-I-ES-Curso.pdf",
-      "octets": 50624215,
+      "octets": 50952226,
       "sorte": "pdf",
       "acces": "reserve"
     },
@@ -6215,7 +6215,7 @@
     {
       "adresse": "biology-2e-vol-1/es/pdf/Biology-2e-Volume-I-ES.pdf",
       "fichier": "biology-2e/vol-1/pdf/es/Biology-2e-Volume-I-ES.pdf",
-      "octets": 51487203,
+      "octets": 51815560,
       "sorte": "pdf",
       "acces": "reserve"
     },
@@ -7147,7 +7147,7 @@
       "adresse": "biology-2e-vol-1/fr/extrait.pdf",
       "fichier": "extraits/biology-2e/vol-1/fr.pdf",
       "origine": "derive",
-      "octets": 12169214,
+      "octets": 12196250,
       "sorte": "extrait",
       "acces": "offert"
     },
@@ -8435,7 +8435,7 @@
     {
       "adresse": "biology-2e-vol-1/fr/pdf/Biology-2e-Volume-I-FR-Cours.pdf",
       "fichier": "biology-2e/vol-1/pdf/fr/Biology-2e-Volume-I-FR-Cours.pdf",
-      "octets": 50687881,
+      "octets": 51015026,
       "sorte": "pdf",
       "acces": "reserve"
     },
@@ -8449,7 +8449,7 @@
     {
       "adresse": "biology-2e-vol-1/fr/pdf/Biology-2e-Volume-I-FR.pdf",
       "fichier": "biology-2e/vol-1/pdf/fr/Biology-2e-Volume-I-FR.pdf",
-      "octets": 51559037,
+      "octets": 51886941,
       "sorte": "pdf",
       "acces": "reserve"
     },
@@ -9031,7 +9031,7 @@
       "adresse": "biology-2e-vol-2/en/extrait.pdf",
       "fichier": "extraits/biology-2e/vol-2/en.pdf",
       "origine": "derive",
-      "octets": 11982876,
+      "octets": 12001953,
       "sorte": "extrait",
       "acces": "offert"
     },
@@ -9689,7 +9689,7 @@
     {
       "adresse": "biology-2e-vol-2/en/pdf/Biology-2e-Volume-II-Cours.pdf",
       "fichier": "biology-2e/vol-2/pdf/en/Biology-2e-Volume-II-Cours.pdf",
-      "octets": 37675498,
+      "octets": 37817010,
       "sorte": "pdf",
       "acces": "reserve"
     },
@@ -9703,7 +9703,7 @@
     {
       "adresse": "biology-2e-vol-2/en/pdf/Biology-2e-Volume-II.pdf",
       "fichier": "biology-2e/vol-2/pdf/en/Biology-2e-Volume-II.pdf",
-      "octets": 38515448,
+      "octets": 38657339,
       "sorte": "pdf",
       "acces": "reserve"
     },
@@ -10299,7 +10299,7 @@
       "adresse": "biology-2e-vol-2/es/extrait.pdf",
       "fichier": "extraits/biology-2e/vol-2/es.pdf",
       "origine": "derive",
-      "octets": 12042591,
+      "octets": 12061807,
       "sorte": "extrait",
       "acces": "offert"
     },
@@ -10957,7 +10957,7 @@
     {
       "adresse": "biology-2e-vol-2/es/pdf/Biology-2e-Volume-II-ES-Curso.pdf",
       "fichier": "biology-2e/vol-2/pdf/es/Biology-2e-Volume-II-ES-Curso.pdf",
-      "octets": 38270681,
+      "octets": 38412332,
       "sorte": "pdf",
       "acces": "reserve"
     },
@@ -10971,7 +10971,7 @@
     {
       "adresse": "biology-2e-vol-2/es/pdf/Biology-2e-Volume-II-ES.pdf",
       "fichier": "biology-2e/vol-2/pdf/es/Biology-2e-Volume-II-ES.pdf",
-      "octets": 39177134,
+      "octets": 39318885,
       "sorte": "pdf",
       "acces": "reserve"
     },
@@ -11560,7 +11560,7 @@
       "adresse": "biology-2e-vol-2/fr/extrait.pdf",
       "fichier": "extraits/biology-2e/vol-2/fr.pdf",
       "origine": "derive",
-      "octets": 12031601,
+      "octets": 12050042,
       "sorte": "extrait",
       "acces": "offert"
     },
@@ -12218,7 +12218,7 @@
     {
       "adresse": "biology-2e-vol-2/fr/pdf/Biology-2e-Volume-II-FR-Cours.pdf",
       "fichier": "biology-2e/vol-2/pdf/fr/Biology-2e-Volume-II-FR-Cours.pdf",
-      "octets": 38245216,
+      "octets": 38383669,
       "sorte": "pdf",
       "acces": "reserve"
     },
@@ -12232,7 +12232,7 @@
     {
       "adresse": "biology-2e-vol-2/fr/pdf/Biology-2e-Volume-II-FR.pdf",
       "fichier": "biology-2e/vol-2/pdf/fr/Biology-2e-Volume-II-FR.pdf",
-      "octets": 39162539,
+      "octets": 39301047,
       "sorte": "pdf",
       "acces": "reserve"
     },
@@ -12877,7 +12877,7 @@
       "adresse": "biology-2e-vol-3/en/extrait.pdf",
       "fichier": "extraits/biology-2e/vol-3/en.pdf",
       "origine": "derive",
-      "octets": 12531231,
+      "octets": 12550451,
       "sorte": "extrait",
       "acces": "offert"
     },
@@ -13633,7 +13633,7 @@
     {
       "adresse": "biology-2e-vol-3/en/pdf/Biology-2e-Volume-III-Cours.pdf",
       "fichier": "biology-2e/vol-3/pdf/en/Biology-2e-Volume-III-Cours.pdf",
-      "octets": 41577361,
+      "octets": 41734419,
       "sorte": "pdf",
       "acces": "reserve"
     },
@@ -13647,7 +13647,7 @@
     {
       "adresse": "biology-2e-vol-3/en/pdf/Biology-2e-Volume-III.pdf",
       "fichier": "biology-2e/vol-3/pdf/en/Biology-2e-Volume-III.pdf",
-      "octets": 42371003,
+      "octets": 42529005,
       "sorte": "pdf",
       "acces": "reserve"
     },
@@ -14306,7 +14306,7 @@
       "adresse": "biology-2e-vol-3/es/extrait.pdf",
       "fichier": "extraits/biology-2e/vol-3/es.pdf",
       "origine": "derive",
-      "octets": 12604244,
+      "octets": 12621105,
       "sorte": "extrait",
       "acces": "offert"
     },
@@ -15062,7 +15062,7 @@
     {
       "adresse": "biology-2e-vol-3/es/pdf/Biology-2e-Volume-III-ES-Curso.pdf",
       "fichier": "biology-2e/vol-3/pdf/es/Biology-2e-Volume-III-ES-Curso.pdf",
-      "octets": 42441359,
+      "octets": 42591504,
       "sorte": "pdf",
       "acces": "reserve"
     },
@@ -15076,7 +15076,7 @@
     {
       "adresse": "biology-2e-vol-3/es/pdf/Biology-2e-Volume-III-ES.pdf",
       "fichier": "biology-2e/vol-3/pdf/es/Biology-2e-Volume-III-ES.pdf",
-      "octets": 43315672,
+      "octets": 43464718,
       "sorte": "pdf",
       "acces": "reserve"
     },
@@ -15728,7 +15728,7 @@
       "adresse": "biology-2e-vol-3/fr/extrait.pdf",
       "fichier": "extraits/biology-2e/vol-3/fr.pdf",
       "origine": "derive",
-      "octets": 12631954,
+      "octets": 12648511,
       "sorte": "extrait",
       "acces": "offert"
     },
@@ -16484,7 +16484,7 @@
     {
       "adresse": "biology-2e-vol-3/fr/pdf/Biology-2e-Volume-III-FR-Cours.pdf",
       "fichier": "biology-2e/vol-3/pdf/fr/Biology-2e-Volume-III-FR-Cours.pdf",
-      "octets": 42496444,
+      "octets": 42649004,
       "sorte": "pdf",
       "acces": "reserve"
     },
@@ -16498,7 +16498,7 @@
     {
       "adresse": "biology-2e-vol-3/fr/pdf/Biology-2e-Volume-III-FR.pdf",
       "fichier": "biology-2e/vol-3/pdf/fr/Biology-2e-Volume-III-FR.pdf",
-      "octets": 43396357,
+      "octets": 43547912,
       "sorte": "pdf",
       "acces": "reserve"
     },
@@ -17843,7 +17843,7 @@
       "adresse": "biology-2e-vol-4/en/extrait.pdf",
       "fichier": "extraits/biology-2e/vol-4/en.pdf",
       "origine": "derive",
-      "octets": 12429523,
+      "octets": 12448418,
       "sorte": "extrait",
       "acces": "offert"
     },
@@ -19817,7 +19817,7 @@
     {
       "adresse": "biology-2e-vol-4/en/pdf/Biology-2e-Volume-IV-Cours.pdf",
       "fichier": "biology-2e/vol-4/pdf/en/Biology-2e-Volume-IV-Cours.pdf",
-      "octets": 70753856,
+      "octets": 71185631,
       "sorte": "pdf",
       "acces": "reserve"
     },
@@ -19831,7 +19831,7 @@
     {
       "adresse": "biology-2e-vol-4/en/pdf/Biology-2e-Volume-IV.pdf",
       "fichier": "biology-2e/vol-4/pdf/en/Biology-2e-Volume-IV.pdf",
-      "octets": 72301108,
+      "octets": 72733101,
       "sorte": "pdf",
       "acces": "reserve"
     },
@@ -21190,7 +21190,7 @@
       "adresse": "biology-2e-vol-4/es/extrait.pdf",
       "fichier": "extraits/biology-2e/vol-4/es.pdf",
       "origine": "derive",
-      "octets": 12516816,
+      "octets": 12534481,
       "sorte": "extrait",
       "acces": "offert"
     },
@@ -23164,7 +23164,7 @@
     {
       "adresse": "biology-2e-vol-4/es/pdf/Biology-2e-Volume-IV-ES-Curso.pdf",
       "fichier": "biology-2e/vol-4/pdf/es/Biology-2e-Volume-IV-ES-Curso.pdf",
-      "octets": 72468142,
+      "octets": 72901408,
       "sorte": "pdf",
       "acces": "reserve"
     },
@@ -23178,7 +23178,7 @@
     {
       "adresse": "biology-2e-vol-4/es/pdf/Biology-2e-Volume-IV-ES.pdf",
       "fichier": "biology-2e/vol-4/pdf/es/Biology-2e-Volume-IV-ES.pdf",
-      "octets": 74178791,
+      "octets": 74612608,
       "sorte": "pdf",
       "acces": "reserve"
     },
@@ -24530,7 +24530,7 @@
       "adresse": "biology-2e-vol-4/fr/extrait.pdf",
       "fichier": "extraits/biology-2e/vol-4/fr.pdf",
       "origine": "derive",
-      "octets": 12520133,
+      "octets": 12538250,
       "sorte": "extrait",
       "acces": "offert"
     },
@@ -26504,7 +26504,7 @@
     {
       "adresse": "biology-2e-vol-4/fr/pdf/Biology-2e-Volume-IV-FR-Cours.pdf",
       "fichier": "biology-2e/vol-4/pdf/fr/Biology-2e-Volume-IV-FR-Cours.pdf",
-      "octets": 72432036,
+      "octets": 72869638,
       "sorte": "pdf",
       "acces": "reserve"
     },
@@ -26518,7 +26518,7 @@
     {
       "adresse": "biology-2e-vol-4/fr/pdf/Biology-2e-Volume-IV-FR.pdf",
       "fichier": "biology-2e/vol-4/pdf/fr/Biology-2e-Volume-IV-FR.pdf",
-      "octets": 74146518,
+      "octets": 74584593,
       "sorte": "pdf",
       "acces": "reserve"
     },
@@ -27079,7 +27079,7 @@
       "adresse": "biology-2e-vol-5/en/extrait.pdf",
       "fichier": "extraits/biology-2e/vol-5/en.pdf",
       "origine": "derive",
-      "octets": 12962959,
+      "octets": 13001353,
       "sorte": "extrait",
       "acces": "offert"
     },
@@ -27779,7 +27779,7 @@
     {
       "adresse": "biology-2e-vol-5/en/pdf/Biology-2e-Volume-V-Cours.pdf",
       "fichier": "biology-2e/vol-5/pdf/en/Biology-2e-Volume-V-Cours.pdf",
-      "octets": 29372536,
+      "octets": 29526332,
       "sorte": "pdf",
       "acces": "reserve"
     },
@@ -27793,7 +27793,7 @@
     {
       "adresse": "biology-2e-vol-5/en/pdf/Biology-2e-Volume-V.pdf",
       "fichier": "biology-2e/vol-5/pdf/en/Biology-2e-Volume-V.pdf",
-      "octets": 29750639,
+      "octets": 29904049,
       "sorte": "pdf",
       "acces": "reserve"
     },
@@ -28368,7 +28368,7 @@
       "adresse": "biology-2e-vol-5/es/extrait.pdf",
       "fichier": "extraits/biology-2e/vol-5/es.pdf",
       "origine": "derive",
-      "octets": 13084455,
+      "octets": 13119842,
       "sorte": "extrait",
       "acces": "offert"
     },
@@ -29068,7 +29068,7 @@
     {
       "adresse": "biology-2e-vol-5/es/pdf/Biology-2e-Volume-V-ES-Curso.pdf",
       "fichier": "biology-2e/vol-5/pdf/es/Biology-2e-Volume-V-ES-Curso.pdf",
-      "octets": 29926843,
+      "octets": 30067236,
       "sorte": "pdf",
       "acces": "reserve"
     },
@@ -29082,7 +29082,7 @@
     {
       "adresse": "biology-2e-vol-5/es/pdf/Biology-2e-Volume-V-ES.pdf",
       "fichier": "biology-2e/vol-5/pdf/es/Biology-2e-Volume-V-ES.pdf",
-      "octets": 30342196,
+      "octets": 30483259,
       "sorte": "pdf",
       "acces": "reserve"
     },
@@ -29650,7 +29650,7 @@
       "adresse": "biology-2e-vol-5/fr/extrait.pdf",
       "fichier": "extraits/biology-2e/vol-5/fr.pdf",
       "origine": "derive",
-      "octets": 13086777,
+      "octets": 13123032,
       "sorte": "extrait",
       "acces": "offert"
     },
@@ -30350,7 +30350,7 @@
     {
       "adresse": "biology-2e-vol-5/fr/pdf/Biology-2e-Volume-V-FR-Cours.pdf",
       "fichier": "biology-2e/vol-5/pdf/fr/Biology-2e-Volume-V-FR-Cours.pdf",
-      "octets": 29907869,
+      "octets": 30051892,
       "sorte": "pdf",
       "acces": "reserve"
     },
@@ -30364,7 +30364,7 @@
     {
       "adresse": "biology-2e-vol-5/fr/pdf/Biology-2e-Volume-V-FR.pdf",
       "fichier": "biology-2e/vol-5/pdf/fr/Biology-2e-Volume-V-FR.pdf",
-      "octets": 30332003,
+      "octets": 30476506,
       "sorte": "pdf",
       "acces": "reserve"
     },

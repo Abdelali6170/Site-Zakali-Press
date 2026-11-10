@@ -155,7 +155,11 @@ novembre 2026 : cinq volumes recomposés, 42 chapitres numérotés par volume, 3
 figures, trois langues, environ neuf gigaoctets. Le quai vit dans
 `c:\OpenStax\Zakali_Edition\Livres` (`LIVRES_DIR`). Les quais précédents sont
 conservés dans `C:\OpenStax\Sauvegardes\` : celui d'avant le 24 octobre 2026,
-avec ses MP3, et la V1 d'avant le 8 novembre 2026. **Le nom du dossier d'un
+avec ses MP3, la V1 d'avant le 8 novembre 2026, et les PDF et extraits remplacés
+le 10 novembre 2026 (ils visaient le miroir). Depuis, les liens vidéo et les QR
+des PDF livrés visent `https://zakalipress.com/contenu/<clef>/<langue>/<dossier
+de chapitres>/media/video/chNN/<nom>.mp4` : **ce chemin est imprimé, il ne
+change plus** sans redirection et sans prévenir l'atelier. **Le nom du dossier d'un
 ouvrage EST son identifiant de manifeste** : c'est ce qui permet au manifeste de
 ne porter aucun chemin.
 
@@ -168,7 +172,7 @@ appartient (règle 3.5).
 `outils/normaliser-quai.ts` amène une livraison d'atelier à cette forme. Prévu à
 usage unique, il sert **à chaque livraison** tant que l'atelier livre dans sa
 propre forme (PDF à plat, `html/`, `media/En`, `extraits/`) — celles du 24
-octobre et du 8 novembre 2026 y sont passées. Il sera supprimé le jour où l'atelier dépose en forme
+octobre, du 8 et du 10 novembre 2026 y sont passées. Il sera supprimé le jour où l'atelier dépose en forme
 canonique. Rien du site ne l'importe ; le relancer sur un quai rangé ne fait rien
 et le dit.
 
@@ -239,7 +243,7 @@ vaut pas `ouverte`. Le proxy de Next 16 est `src/proxy.ts`.
 |---|---|---|
 | **Le site** | `https://zakalipress.com` | Web App Hostinger (offre Cloud Startup), reliée à `main` : **pousser sur `main` déploie** |
 | **Le site de fichiers** | `https://fichiers.zakalipress.com` | site PHP/HTML de la même offre ; les livres dans `livres/`, à côté de `public_html` ; `porte.php` redéposé à la main après chaque changement |
-| **Le versé** | la part offerte seule | 738 fichiers, 849 Mo (V2, 8 novembre 2026) ; le réservé ne part qu'avec `--niveau reserve`. 120 fichiers offerts de la V1, inconnus de l'index et donc inatteignables, y restent : le versement ne les efface pas |
+| **Le versé** | la part offerte seule | 738 fichiers, 849 Mo (V2, 8 novembre 2026 ; extraits reversés le 10) ; le réservé ne part qu'avec `--niveau reserve`. 120 fichiers offerts de la V1, inconnus de l'index et donc inatteignables, y restent : le versement ne les efface pas |
 
 La Web App porte trois variables : `NEXT_PUBLIC_SITE_URL`, `FICHIERS_URL`,
 `FICHIERS_SECRET`. `INDEXATION` est absente : le site est fermé aux moteurs.
