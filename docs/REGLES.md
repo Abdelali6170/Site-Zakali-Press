@@ -669,6 +669,10 @@ condensat **réellement calculé**.
 > condensat valide : la vérification échouait immédiatement au lieu de calculer, et
 > la réponse était nettement plus rapide pour une adresse inconnue. Le dispositif
 > révélait exactement ce qu'il prétendait cacher.
+>
+> **Figé par** — `tests/unit/comptes.test.ts` : le leurre a la forme et les
+> paramètres d'un condensat réel, et une adresse inconnue coûte le même scrypt
+> qu'un mauvais mot de passe.
 
 ### 9.3 — La déconnexion est une action, pas un lien
 
