@@ -656,6 +656,9 @@ des fichiers, les sessions d'un cookie signé.
 
 > **Conséquence à préserver** — un visiteur anonyme ne fait **aucune requête en
 > base**. Tout le parcours public tient sans elle.
+>
+> **Figé par** — `tests/unit/base.test.ts` : le schéma crée exactement les deux
+> tables, sans rien effacer, et se rejoue sans dommage contre une vraie base.
 
 ### 9.2 — Le leurre de comparaison doit être un vrai condensat
 

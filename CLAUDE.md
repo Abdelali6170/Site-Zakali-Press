@@ -61,7 +61,7 @@ souvent sa réponse là-bas, écrite sur place.
 | Cadriciel | **Next.js** — l'éditeur le pratique déjà sur deux autres sites |
 | Déploiement | **GitHub → Hostinger Web App**, push sur `main`, **sans SSH** |
 | Serveur | **jetable** : reconstruit à chaque déploiement, rien de ce qu'il écrit ne survit |
-| Base | **PostgreSQL managé (Neon)** — deux tables : comptes et commandes |
+| Base | **MySQL** (choisi le 11 novembre 2026, à la place de Neon) — deux tables : comptes et commandes, créées par `npm run base -- --creer`. Sur le poste : un MariaDB portable dans `C:\OpenStax\BaseLocale\`, sur `127.0.0.1:3307`, lancé à la demande |
 | Sessions | **cookie signé** — un visiteur anonyme ne touche jamais la base |
 | Contenu éditorial | **dans les fichiers du dépôt**, lu au démarrage. Pas d'administration du contenu |
 | Ouvrages | **un manifeste par ouvrage** ; le catalogue vient de l'index. **Il n'y a pas de table des ouvrages** |

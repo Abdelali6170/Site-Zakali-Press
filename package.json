@@ -18,9 +18,11 @@
     "extraits": "tsx outils/relier-extraits.ts",
     "quai:normaliser": "tsx outils/normaliser-quai.ts",
     "verser": "tsx outils/verser.ts",
-    "verifier": "tsx outils/verifier.ts"
+    "verifier": "tsx outils/verifier.ts",
+    "base": "tsx outils/base.ts"
   },
   "dependencies": {
+    "mysql2": "^3.24.6",
     "next": "^16.4.3",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
