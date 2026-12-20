@@ -22,3 +22,17 @@ export function indexationOuverte(env: Record<string, string | undefined>): bool
 
 /** L'en-tete pose sur toute reponse quand l'indexation est fermee. */
 export const EXCLUSION = { key: 'X-Robots-Tag', value: 'noindex, nofollow' };
+
+/**
+ * Les en-tetes que `next.config.ts` rend a Next : l'exclusion sur toute
+ * reponse, `/contenu/…` compris, quand l'indexation est fermee.
+ *
+ * Ici et non dans `next.config.ts`, pour que le test les lise sans importer la
+ * configuration : la construction de Hostinger remplace ce fichier par sa
+ * propre enveloppe, sans export par defaut, et un test qui l'importait a fait
+ * echouer la verification de types du deploiement (20 decembre 2026).
+ */
+export function entetesDIndexation(env: Record<string, string | undefined>) {
+  if (indexationOuverte(env)) return [];
+  return [{ source: '/:chemin*', headers: [EXCLUSION] }];
+}

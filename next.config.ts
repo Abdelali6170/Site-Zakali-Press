@@ -1,6 +1,6 @@
 import type { NextConfig } from 'next';
 
-import { EXCLUSION, indexationOuverte } from './src/site/indexation';
+import { entetesDIndexation } from './src/site/indexation';
 
 /**
  * Zakali Press — configuration Next.js.
@@ -25,8 +25,7 @@ const nextConfig: NextConfig = {
   // reponse, `/contenu/…` compris. Une Web App n'a pas de frontal ou le poser :
   // c'est l'application qui s'en charge.
   async headers() {
-    if (indexationOuverte(process.env)) return [];
-    return [{ source: '/:chemin*', headers: [EXCLUSION] }];
+    return entetesDIndexation(process.env);
   },
 };
 

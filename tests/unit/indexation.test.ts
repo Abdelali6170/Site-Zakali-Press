@@ -6,11 +6,17 @@
  * la meme variable, et se verifient ensemble.
  */
 
+import fs from 'node:fs';
+import path from 'node:path';
+
 import { afterEach, describe, expect, it } from 'vitest';
 
 import robots from '@/app/robots';
-import { indexationOuverte } from '@/site/indexation';
-import configuration from '../../next.config';
+import { entetesDIndexation, indexationOuverte } from '@/site/indexation';
+
+// `next.config.ts` n'est jamais importe ici : la construction de Hostinger le
+// remplace par une enveloppe sans export par defaut, et l'import faisait
+// echouer la verification de types du deploiement.
 
 const avant = process.env.INDEXATION;
 afterEach(() => {
@@ -21,7 +27,7 @@ afterEach(() => {
 async function lesDeux(valeur: string | undefined) {
   if (valeur === undefined) delete process.env.INDEXATION;
   else process.env.INDEXATION = valeur;
-  return { robots: robots().rules, entetes: await configuration.headers!() };
+  return { robots: robots().rules, entetes: entetesDIndexation(process.env) };
 }
 
 describe('regle 10.4 — une recette ne s’indexe pas', () => {
@@ -47,5 +53,10 @@ describe('regle 10.4 — une recette ne s’indexe pas', () => {
 
   it('une faute de frappe ne decide de rien en silence', () => {
     expect(() => indexationOuverte({ INDEXATION: 'ouvert' })).toThrow(/ouverte/);
+  });
+
+  it('next.config.ts rend bien ces en-tetes a Next', () => {
+    const source = fs.readFileSync(path.resolve('next.config.ts'), 'utf8');
+    expect(source).toMatch(/headers\(\)\s*\{\s*return entetesDIndexation\(process\.env\);/);
   });
 });
