@@ -133,15 +133,14 @@ describe.skipIf(RACINE === null)('le quai reel — biology-2e', () => {
     expect(fabrication.rapport.filter((l) => l.includes('ne s’accordent pas'))).toEqual([]);
   });
 
-  it('regle 1.9 — la licence est lue dans la preface, dans les trois langues', () => {
+  it('regle 1.9 — une preface sans mention de source donne un ouvrage sans licence, sans erreur', () => {
+    // Depuis la livraison du 19 novembre 2026, la preface n'a plus de section
+    // « Source » (decision de l'editeur). La lecture de la licence, elle, est
+    // figee sur le quai d'essai (index-fabrication.test.ts).
     for (const fiche of fiches()) {
-      expect(fiche.licence, `${fiche.volume} ${fiche.langue}`).toContain('CC BY 4.0');
+      expect(fiche.licence, `${fiche.volume} ${fiche.langue}`).toBeNull();
     }
-    // Chaque langue rend SA phrase, jamais une traduction fabriquee.
-    const vol1 = (langue: string) => fiches().find((f) => f.volume === 1 && f.langue === langue)!;
-    expect(vol1('fr').licence).toContain('s’inspire');
-    expect(vol1('en').licence).toContain('is inspired by');
-    expect(vol1('es').licence).toContain('se inspira');
+    expect(fabrication.rapport.filter((l) => l.includes('pas de preface'))).toEqual([]);
   });
 
   it('regle 1.2 bis — les trois langues rangent leurs chapitres autrement', () => {
