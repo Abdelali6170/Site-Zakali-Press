@@ -32,9 +32,14 @@ describe('regle 10.3 — la verification qui compte est le 403', () => {
   });
 
   it('les cibles offertes le sont', () => {
-    for (const adresse of [cibles.chapitreOffert, cibles.feuille, cibles.video, cibles.couverture]) {
+    for (const adresse of [cibles.chapitreOffert, cibles.feuille, cibles.video, cibles.couverture, cibles.figure]) {
       expect(acces(adresse), adresse ?? '').toBe('offert');
     }
+  });
+
+  it('la figure visee est une image redirigee, pas un fichier relaye', () => {
+    expect(cibles.figure).toMatch(/\.(png|jpe?g)$/i);
+    expect(entreeDe(charge, cibles.figure!)?.sorte).toBe('ressource');
   });
 
   it('toutes viennent de la meme edition', () => {

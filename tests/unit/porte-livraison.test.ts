@@ -22,7 +22,7 @@ import {
   nomDeTelechargement,
   seRelaie,
 } from '@/porte/livraison';
-import { adresseSignee, signer } from '@/porte/signature';
+import { adresseSignee, lireAdresseSignee, signer } from '@/porte/signature';
 import { stockageDepuis } from '@/porte/stockage';
 import { servirDepuisLeSiteDeFichiers, type Distant } from '@/porte/stockage-distant';
 import { monterLeQuaiDEssai, type QuaiDEssai } from '../aides/quai-essai';
@@ -43,15 +43,15 @@ beforeAll(async () => {
   charge = chargerIndex(fabriquerIndex(quai.racine, quai.manifestes, '2026-10-25T00:00:00.000Z').index);
 
   serveur = http.createServer((requete, reponse) => {
-    const url = new URL(requete.url ?? '/', 'http://fichiers');
-    const adresse = url.pathname.slice(1).split('/').map(decodeURIComponent).join('/');
+    const lue = lireAdresseSignee(new URL(requete.url ?? '/', 'http://fichiers').href);
+    if (!lue) return reponse.writeHead(403).end();
+    const { adresse, expiration, signature, nom } = lue;
     recues.push({ adresse, plage: requete.headers.range });
     if (forcee) return reponse.writeHead(forcee).end();
 
-    const e = Number(url.searchParams.get('e'));
-    const s = url.searchParams.get('s') ?? '';
-    const n = url.searchParams.get('n') ?? undefined;
-    if (e < Date.now() / 1000 || s !== signer(SECRET, adresse, e, n)) return reponse.writeHead(403).end();
+    if (expiration < Date.now() / 1000 || signature !== signer(SECRET, adresse, expiration, nom)) {
+      return reponse.writeHead(403).end();
+    }
 
     // Regle 4.2 : la clef de stockage EST l'adresse d'index.
     const entree = entreeDe(charge, adresse);
@@ -137,7 +137,8 @@ describe('regle 8.4 — ce qui porte des liens est relaye, le poids est redirige
     // Une redirection mise en cache survivrait a sa signature.
     expect(reponse.headers.get('cache-control')).toBe('no-store');
     const vers = reponse.headers.get('location')!;
-    expect(vers.startsWith(`${distant.base}/essai-double-vol-1/fr/pages/images/fleur.png?`)).toBe(true);
+    expect(vers.startsWith(`${distant.base}/z.`)).toBe(true);
+    expect(vers.endsWith('/essai-double-vol-1/fr/pages/images/fleur.png')).toBe(true);
     expect((await fetch(vers)).status).toBe(200);
   });
 
@@ -174,13 +175,13 @@ describe('le nom de telechargement', () => {
     expect(nom).toBe('double-tome-1.pdf');
 
     const reponse = await servirDepuisLeSiteDeFichiers(distant, entree(adresse), null, nom);
-    const vers = new URL(reponse.headers.get('location')!);
-    expect(vers.searchParams.get('n')).toBe(nom);
+    const vers = reponse.headers.get('location')!;
+    expect(lireAdresseSignee(vers)?.nom).toBe(nom);
     expect((await fetch(vers)).status).toBe(200);
 
     // Le nom change, la signature ne tient plus.
-    vers.searchParams.set('n', 'autre.pdf');
-    expect((await fetch(vers)).status).toBe(403);
+    const autre = Buffer.from('autre.pdf').toString('base64url');
+    expect((await fetch(vers.replace(/(\/z\.\d+\.[0-9a-f]{64}\.)[\w-]+\//, `$1${autre}/`))).status).toBe(403);
   });
 
   it('une image n’a pas de nom de telechargement', () => {
@@ -221,8 +222,16 @@ describe('regle 4.2 — l’adresse signee est l’adresse d’index', () => {
     const vers = new URL(
       adresseSignee('https://fichiers.exemple', SECRET, 'oeuvre/fr/un dossier/é.png', { duree: 60, maintenant: 0 }),
     );
-    expect(vers.pathname).toBe('/oeuvre/fr/un%20dossier/%C3%A9.png');
-    expect(vers.searchParams.get('e')).toBe('60');
+    expect(vers.pathname).toMatch(/^\/z\.60\.[0-9a-f]{64}\/oeuvre\/fr\/un%20dossier\/%C3%A9\.png$/);
+    expect(lireAdresseSignee(vers.href)?.adresse).toBe('oeuvre/fr/un dossier/é.png');
+  });
+
+  it('rien dans la chaine de requete : LiteSpeed la retire des adresses d’images', () => {
+    const vers = new URL(
+      adresseSignee('https://fichiers.exemple', SECRET, 'oeuvre/fr/fig.png', { duree: 60, nom: 'fig.png' }),
+    );
+    expect(vers.search).toBe('');
+    expect(lireAdresseSignee(vers.href)?.nom).toBe('fig.png');
   });
 
   it('la signature est un HMAC-SHA256 hexadecimal de « adresse \\n expiration \\n nom »', () => {

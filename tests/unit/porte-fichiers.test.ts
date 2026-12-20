@@ -19,7 +19,7 @@ import path from 'node:path';
 
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
-import { adresseSignee } from '@/porte/signature';
+import { adresseSignee, lireAdresseSignee } from '@/porte/signature';
 import { TYPES_DE_CONTENU } from '@/porte/types-de-contenu';
 
 const PHP = process.env.PHP_BIN || 'php';
@@ -118,15 +118,33 @@ describe.skipIf(!PHP_PRESENT)('la porte du site de fichiers', () => {
 
   it('sans signature, ou avec une signature fausse : 403', async () => {
     expect((await fetch(`${base}/oeuvre/fr/index.html`)).status).toBe(403);
-    const fausse = new URL(signee('oeuvre/fr/index.html'));
-    fausse.searchParams.set('s', '0'.repeat(64));
+    const fausse = signee('oeuvre/fr/index.html').replace(/(\/z\.\d+\.)[0-9a-f]{64}/, `$1${'0'.repeat(64)}`);
     expect((await fetch(fausse)).status).toBe(403);
   });
 
   it('une signature valable pour une adresse n’ouvre pas sa voisine', async () => {
-    const vers = new URL(signee('oeuvre/fr/index.html'));
-    vers.pathname = '/oeuvre/fr/extrait.pdf';
+    const vers = signee('oeuvre/fr/index.html').replace('/oeuvre/fr/index.html', '/oeuvre/fr/extrait.pdf');
     expect((await fetch(vers)).status).toBe(403);
+  });
+
+  it('un jeton seul, sans adresse derriere : 403', async () => {
+    const jeton = new URL(signee('oeuvre/fr/index.html')).pathname.split('/')[1];
+    expect((await fetch(`${base}/${jeton}`)).status).toBe(403);
+  });
+
+  it('la signature voyage dans le chemin : un fichier se sert sans chaine de requete', async () => {
+    // LiteSpeed retire la chaine de requete des adresses d'images : la porte
+    // les refusait toutes (20 decembre 2026).
+    const vers = signee('oeuvre/fr/media/video/ch01/fig a.mp4');
+    expect(new URL(vers).search).toBe('');
+    expect((await fetch(vers, { headers: { Range: 'bytes=0-0' } })).status).toBe(206);
+  });
+
+  it('l’ancienne forme, signature en chaine de requete, reste lue pendant la bascule', async () => {
+    const lue = lireAdresseSignee(signee('oeuvre/fr/index.html'))!;
+    const ancienne = `${base}/oeuvre/fr/index.html?e=${lue.expiration}&s=${lue.signature}`;
+    expect((await fetch(ancienne)).status).toBe(200);
+    expect((await fetch(ancienne.replace(/s=[0-9a-f]+/, `s=${'0'.repeat(64)}`))).status).toBe(403);
   });
 
   it('une adresse expiree : 403', async () => {
@@ -144,8 +162,8 @@ describe.skipIf(!PHP_PRESENT)('la porte du site de fichiers', () => {
       ['oeuvre/fr/./index.html', '/oeuvre/fr/./index.html'],
       ['../secret.txt', '/%2e%2e/secret.txt'],
     ]) {
-      const { search } = new URL(signee(adresse).replace(/^[^?]*/, base));
-      expect(await statutBrut(chemin + search), chemin).toBe(403);
+      const jeton = /\/(z\.[^/]+)\//.exec(signee(adresse))![1];
+      expect(await statutBrut(`/${jeton}${chemin}`), chemin).toBe(403);
     }
   });
 
@@ -169,13 +187,13 @@ describe.skipIf(!PHP_PRESENT)('la porte du site de fichiers', () => {
   });
 
   it('le nom signe donne un telechargement ; change, il est refuse', async () => {
-    const vers = new URL(signee('oeuvre/fr/media/video/ch01/fig a.mp4', { nom: 'Biologie-é.mp4' }));
+    const vers = signee('oeuvre/fr/media/video/ch01/fig a.mp4', { nom: 'Biologie-é.mp4' });
     const reponse = await fetch(vers, { headers: { Range: 'bytes=0-0' } });
     expect(reponse.headers.get('content-disposition')).toBe(
       `attachment; filename="Biologie-.mp4"; filename*=UTF-8''Biologie-%C3%A9.mp4`,
     );
-    vers.searchParams.set('n', 'autre.mp4');
-    expect((await fetch(vers)).status).toBe(403);
+    const autre = Buffer.from('autre.mp4').toString('base64url');
+    expect((await fetch(vers.replace(/(\/z\.\d+\.[0-9a-f]{64}\.)[\w-]+\//, `$1${autre}/`))).status).toBe(403);
   });
 
   it('le plus gros PDF part en entier', async () => {

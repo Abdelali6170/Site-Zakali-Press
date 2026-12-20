@@ -6,8 +6,9 @@
  * fichier reserve REELLEMENT INDEXE repond 403. S'y ajoutent ce que la mise en
  * ligne a introduit :
  *
- *   - regle 8.4 — une page et une feuille sont relayees, une video et un
- *     extrait rediriges, et le site de fichiers sert la plage demandee ;
+ *   - regle 8.4 — une page et une feuille sont relayees, une video, une
+ *     figure et un extrait rediriges, et le site de fichiers sert la plage
+ *     demandee ;
  *   - le site de fichiers refuse une adresse sans signature, ou alteree ;
  *   - les couvertures passent par l'optimiseur d'images ;
  *   - regle 10.4 — `robots.txt` et `X-Robots-Tag` disent la meme chose.
@@ -104,20 +105,33 @@ async function principal(): Promise<void> {
         `${plage.status} ${plage.headers.get('content-range') ?? ''}`,
       );
 
+      // Le jeton signe est le premier segment du chemin (src/porte/signature.ts).
       const nue = new URL(vers);
-      nue.search = '';
+      nue.pathname = nue.pathname.replace(/^\/z\.[^/]+/, '');
       const sansSignature = await demander(nue.href);
       constater('site de fichiers : sans signature, 403', sansSignature.status === 403, String(sansSignature.status));
 
-      const alteree = new URL(vers);
-      alteree.searchParams.set('s', '0'.repeat(64));
-      const fausse = await demander(alteree.href);
+      const alteree = vers.replace(/(\/z\.\d+\.)[0-9a-f]{64}/, `$1${'0'.repeat(64)}`);
+      const fausse = await demander(alteree);
       constater('site de fichiers : signature alteree, 403', fausse.status === 403, String(fausse.status));
 
       // Les livres vivent hors de public_html : aucune adresse directe.
       const directe = await demander(`${nue.origin}/livres${nue.pathname}`);
       constater('site de fichiers : les livres hors d’atteinte directe', directe.status !== 200, String(directe.status));
     }
+  }
+
+  if (cibles.figure) {
+    const renvoi = await demander(contenu(cibles.figure));
+    const vers = renvoi.headers.get('location');
+    const servie = vers ? await demander(vers) : null;
+    constater(
+      'figure offerte : redirigee, servie par le site de fichiers',
+      renvoi.status === 307 && servie?.status === 200 &&
+        (servie.headers.get('content-type') ?? '').startsWith('image/'),
+      `${renvoi.status} → ${servie?.status ?? '-'} ${servie?.headers.get('content-type') ?? ''}`,
+    );
+    await servie?.body?.cancel();
   }
 
   if (cibles.extrait) {

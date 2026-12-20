@@ -17,6 +17,15 @@
  *
  *     <adresse d'index> \n <expiration> \n <nom, ou vide>
  *
+ * Expiration, signature et nom voyagent dans le PREMIER SEGMENT du chemin :
+ *
+ *     /z.<expiration>.<signature>[.<nom en base64url>]/<adresse d'index>
+ *
+ * et non dans la chaine de requete, que LiteSpeed retire des adresses
+ * d'images (constate le 20 decembre 2026). L'ancienne forme,
+ * `/<adresse>?e=…&s=…[&n=…]`, reste lue : un site encore deploye avec elle
+ * continue de servir ses videos et ses PDF pendant la bascule.
+ *
  * L'adresse d'index est aussi la place du fichier sous le dossier des livres
  * (regle 4.2). Ce dossier vit HORS de public_html : aucune adresse ne
  * l'atteint sans passer par ce script.
@@ -86,8 +95,8 @@ function configuration(): array
     return $config;
 }
 
-/** L'adresse demandee, segment par segment, ou `null` si elle est douteuse. */
-function adresseDemandee(): ?string
+/** Les segments du chemin demande, decodes, ou `null` s'ils sont douteux. */
+function segmentsDemandes(): ?array
 {
     $chemin = parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH);
     if (!is_string($chemin)) return null;
@@ -96,7 +105,23 @@ function adresseDemandee(): ?string
         if ($segment === '' || $segment === '.' || $segment === '..') return null;
         if (strpbrk($segment, "/\\\0") !== false) return null;
     }
-    return implode('/', $segments);
+    return $segments;
+}
+
+/**
+ * `z.<expiration>.<signature>[.<nom en base64url>]` → [expiration, signature,
+ * nom], ou `null` si le segment n'est pas un jeton. Un nom illisible rend un
+ * jeton vide, que la suite refuse.
+ */
+function jetonDuChemin(string $segment): ?array
+{
+    if (!preg_match('/^z\.(\d{1,12})\.([0-9a-f]{64})(?:\.([A-Za-z0-9_-]+))?$/', $segment, $m)) return null;
+    $nom = '';
+    if (isset($m[3]) && $m[3] !== '') {
+        $nom = base64_decode(strtr($m[3], '-_', '+/'), true);
+        if ($nom === false) return ['', '', ''];
+    }
+    return [$m[1], $m[2], $nom];
 }
 
 /** `bytes=a-b`, `bytes=a-`, `bytes=-n`. Une plage illisible vaut fichier entier. */
@@ -127,12 +152,21 @@ header('X-Robots-Tag: noindex, nofollow');
 header('X-Content-Type-Options: nosniff');
 
 $config = configuration();
-$adresse = adresseDemandee();
-$expiration = $_GET['e'] ?? '';
-$signature = $_GET['s'] ?? '';
-$nom = $_GET['n'] ?? '';
+$segments = segmentsDemandes();
+if ($segments === null) terminer(403, 'Refuse.');
 
-if ($adresse === null) terminer(403, 'Refuse.');
+$jeton = jetonDuChemin($segments[0]);
+if ($jeton !== null) {
+    array_shift($segments);
+    [$expiration, $signature, $nom] = $jeton;
+} else {
+    $expiration = $_GET['e'] ?? '';
+    $signature = $_GET['s'] ?? '';
+    $nom = $_GET['n'] ?? '';
+}
+if ($segments === []) terminer(403, 'Refuse.');
+$adresse = implode('/', $segments);
+
 if (!is_string($expiration) || !ctype_digit($expiration) || !is_string($signature) || !is_string($nom)) {
     terminer(403, 'Refuse.');
 }

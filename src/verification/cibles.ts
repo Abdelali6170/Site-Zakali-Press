@@ -25,6 +25,12 @@ export type Cibles = {
   fichierReserve: string;
   /** Une video offerte : redirigee, puis servie par plages. */
   video: string | null;
+  /**
+   * Une image offerte, appelee par une page : redirigee, puis servie. LiteSpeed
+   * retirait la chaine de requete des seules adresses d'images, et toutes les
+   * figures etaient refusees sans qu'aucune autre cible ne le montre.
+   */
+  figure: string | null;
   couverture: string | null;
   extrait: string | null;
 };
@@ -51,6 +57,7 @@ export function ciblesDeVerification(index: Index): Cibles {
     pageReservee: exiger('chapitre reserve', fiche.chapitres.find((c) => !c.offert)?.adresse ?? null),
     fichierReserve: exiger('fichier reserve', trouver((e) => e.acces === 'reserve' && e.sorte !== 'page')),
     video: trouver((e) => e.acces === 'offert' && e.sorte === 'video'),
+    figure: trouver((e) => e.acces === 'offert' && e.sorte === 'ressource' && /\.(png|jpe?g)$/i.test(e.fichier)),
     couverture: fiche.couverture,
     extrait: fiche.extrait?.adresse ?? null,
   };
