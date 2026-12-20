@@ -284,7 +284,15 @@ service : on ne touche jamais à cet enregistrement.
   toutes les figures et couvertures étaient refusées, vidéos et PDF passant.
   Constaté le 20 décembre 2026. La signature voyage depuis **dans le chemin**,
   `/z.<expiration>.<signature>[.<nom>]/<adresse>` ; `porte.php` lit encore
-  l'ancienne forme. `npm run verifier` contrôle une figure.
+  l'ancienne forme. `npm run verifier` contrôle une figure. Le même
+  optimiseur **réduit les PNG servis à 1 600 px et les recompresse** : une
+  figure en ligne ne se compare donc pas octet pour octet à la livraison,
+  seulement à l'image.
+- **La construction de Hostinger remplace `next.config.ts`** par sa propre
+  enveloppe, sans export par défaut (un `…next.config.ts` apparaît à côté).
+  Un test qui l'importait a fait échouer le déploiement du 20 décembre 2026 :
+  **aucun fichier n'importe `next.config.ts`**, ce qu'il configure vit dans
+  `src/`.
 
 - **L'application se voit à `https://0.0.0.0:3000`** derrière le proxy de
   Hostinger. Toute adresse composée sur `requete.url` y envoie le navigateur :
