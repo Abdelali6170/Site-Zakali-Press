@@ -159,7 +159,20 @@ avec ses MP3, la V1 d'avant le 8 novembre 2026, et les PDF et extraits remplacé
 le 10 novembre 2026 (ils visaient le miroir). Depuis, les liens vidéo et les QR
 des PDF livrés visent `https://zakalipress.com/contenu/<clef>/<langue>/<dossier
 de chapitres>/media/video/chNN/<nom>.mp4` : **ce chemin est imprimé, il ne
-change plus** sans redirection et sans prévenir l'atelier. **Le nom du dossier d'un
+change plus** sans redirection et sans prévenir l'atelier.
+
+La livraison est désormais **cumulative** : un même dossier, que l'atelier
+met à jour lot par lot, chaque lot décrit par une note
+`TRANSMISSION_<objet>_<date>.md` posée à côté. Les huit lots du 19 au 28
+novembre 2026 (pieds de figure, préface sans section « Source », pastilles
+anglaises, nombres insécables, mentions d'OpenStax retirées, marqueur
+« (enrich.) », notes du ch. 7, apartés et tableaux) ont été posés le 20
+décembre 2026 : 571 fichiers, trouvés par comparaison SHA-256 de toute la
+livraison avec le quai ; les anciens sont dans
+`Sauvegardes\biology-2e-avant-2026-12-20`. **Aucune mention d'OpenStax** sur
+le site ni dans les fichiers servis (décision de l'éditeur, 21 novembre
+2026) : le manifeste n'a plus de `sourceWork`, et les fiches n'ont plus de
+licence, la préface ne nommant plus de source. **Le nom du dossier d'un
 ouvrage EST son identifiant de manifeste** : c'est ce qui permet au manifeste de
 ne porter aucun chemin.
 
@@ -174,7 +187,9 @@ usage unique, il sert **à chaque livraison** tant que l'atelier livre dans sa
 propre forme (PDF à plat, `html/`, `media/En`, `extraits/`) — celles du 24
 octobre, du 8 et du 10 novembre 2026 y sont passées. Il sera supprimé le jour où l'atelier dépose en forme
 canonique. Rien du site ne l'importe ; le relancer sur un quai rangé ne fait rien
-et le dit.
+et le dit. **Il n'écrase jamais rien** : une livraison cumulative sur un quai
+déjà rangé se pose donc fichier par fichier, ceux qui diffèrent par empreinte,
+selon la même correspondance de chemins — ce qui a été fait le 20 décembre.
 
 ### Après chaque livraison, dans cet ordre
 
@@ -235,7 +250,15 @@ vaut pas `ouverte`. Le proxy de Next 16 est `src/proxy.ts`.
 
 > Les tests de `porte.php` demandent PHP (`PHP_BIN`, ou `php` dans le PATH) ;
 > sans lui, ils s'ignorent. Le contrôle continu de GitHub, lui, a PHP : ils y
-> tournent à chaque pull request.
+> tournent à chaque pull request. Sur le poste, un PHP 8.3 portable est dans
+> `C:\OpenStax\BaseLocale\php-8.3.38\` : `PHP_BIN` le désigne pour un
+> `npm test` complet, à faire avant tout redépôt de `porte.php`.
+
+**Phase 5 — les comptes. En cours.** Faits, en local : la base MySQL et ses
+deux tables (`npm run base`), les comptes et la session signée. Restent : le
+droit dans la porte (règle 5), les pages de compte, la validation d'une
+commande à la main, puis la mise en ligne (base MySQL Hostinger, versement du
+réservé, contrôle du CDN).
 
 ### Ce qui est en ligne
 
@@ -243,7 +266,7 @@ vaut pas `ouverte`. Le proxy de Next 16 est `src/proxy.ts`.
 |---|---|---|
 | **Le site** | `https://zakalipress.com` | Web App Hostinger (offre Cloud Startup), reliée à `main` : **pousser sur `main` déploie** |
 | **Le site de fichiers** | `https://fichiers.zakalipress.com` | site PHP/HTML de la même offre ; les livres dans `livres/`, à côté de `public_html` ; `porte.php` redéposé à la main après chaque changement |
-| **Le versé** | la part offerte seule | 738 fichiers, 849 Mo (V2, 8 novembre 2026 ; extraits reversés le 10) ; le réservé ne part qu'avec `--niveau reserve`. 120 fichiers offerts de la V1, inconnus de l'index et donc inatteignables, y restent : le versement ne les efface pas |
+| **Le versé** | la part offerte seule | 738 fichiers (V2, 8 novembre 2026 ; lots du 19 au 28 novembre versés le 20 décembre : 63 fichiers) ; le réservé ne part qu'avec `--niveau reserve`. 120 fichiers offerts de la V1, inconnus de l'index et donc inatteignables, y restent : le versement ne les efface pas |
 
 La Web App porte trois variables : `NEXT_PUBLIC_SITE_URL`, `FICHIERS_URL`,
 `FICHIERS_SECRET`. `INDEXATION` est absente : le site est fermé aux moteurs.
@@ -254,7 +277,14 @@ Dans la zone DNS de `zakalipress.com`, **`test` vise le VPS** (186.241.16.104),
 qui sert l'ancien site derrière un mot de passe et **porte PickupEat**, en
 service : on ne touche jamais à cet enregistrement.
 
-### Deux pièges de la production, que le poste ne montre pas
+### Trois pièges de la production, que le poste ne montre pas
+
+- **LiteSpeed retire la chaîne de requête des adresses d'images** sur le site
+  de fichiers. Une signature en `?e=…&s=…` n'arrivait plus à `porte.php` :
+  toutes les figures et couvertures étaient refusées, vidéos et PDF passant.
+  Constaté le 20 décembre 2026. La signature voyage depuis **dans le chemin**,
+  `/z.<expiration>.<signature>[.<nom>]/<adresse>` ; `porte.php` lit encore
+  l'ancienne forme. `npm run verifier` contrôle une figure.
 
 - **L'application se voit à `https://0.0.0.0:3000`** derrière le proxy de
   Hostinger. Toute adresse composée sur `requete.url` y envoie le navigateur :
