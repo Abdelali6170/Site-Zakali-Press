@@ -42,6 +42,7 @@
       "number": 1,
       "featured": true,
       "price": 3900,
+      "freeFigureVideos": ["en"],
       "fr": {
         "slug": "biologie-volume-i",
         "title": "Biologie — Volume I : Fondements moléculaires et cellulaires du vivant",
