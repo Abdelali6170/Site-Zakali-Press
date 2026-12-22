@@ -296,7 +296,7 @@ n'ouvre ni l'anglais ni l'espagnol.
 |---|---|---|
 | **Le site** | `https://zakalipress.com` | Web App Hostinger (offre Cloud Startup), reliée à `main` : **pousser sur `main` déploie** |
 | **Le site de fichiers** | `https://fichiers.zakalipress.com` | site PHP/HTML de la même offre ; les livres dans `livres/`, à côté de `public_html` ; `porte.php` redéposé à la main après chaque changement |
-| **Le versé** | la part offerte seule | 738 fichiers (V2, 8 novembre 2026 ; lots du 19 au 28 novembre versés le 20 décembre : 63 fichiers) ; le réservé ne part qu'avec `--niveau reserve`. 120 fichiers offerts de la V1, inconnus de l'index et donc inatteignables, y restent : le versement ne les efface pas |
+| **Le versé** | la part offerte seule | 822 fichiers (V2, 8 novembre 2026 ; lots du 19 au 28 novembre versés le 20 décembre : 63 fichiers ; les 84 vidéos libérées du Volume I anglais, le 23 décembre : 222,8 Mo) ; le réservé ne part qu'avec `--niveau reserve`. 120 fichiers offerts de la V1, inconnus de l'index et donc inatteignables, y restent : le versement ne les efface pas |
 
 La Web App porte trois variables : `NEXT_PUBLIC_SITE_URL`, `FICHIERS_URL`,
 `FICHIERS_SECRET`. `INDEXATION` est absente : le site est fermé aux moteurs.
