@@ -19,33 +19,23 @@
  *     image ne la declenchent, et une autre origine est refusee.
  */
 
+import {
+  LONGUEUR_MAXIMALE,
+  NOM_DE_L_INDICATEUR,
+  retourSur,
+  type ErreurDeConnexion,
+  type ErreurDInscription,
+} from '@/comptes/adresses';
 import { connecter, inscrire, normaliserCourriel, registreMySQL, type Registre } from '@/comptes/comptes';
 import { DUREE_DE_SESSION, NOM_DU_COOKIE, ouvrirUneSession, secretDeSession } from '@/comptes/session';
 import { compteurDeTentatives, type CompteurDeTentatives } from '@/comptes/tentatives';
-import { CODES, estLangue, LANGUE_PAR_DEFAUT, type Langue } from '@/i18n/langues';
+import { estLangue, LANGUE_PAR_DEFAUT, type Langue } from '@/i18n/langues';
 import { chemin } from '@/i18n/segments';
 
-/**
- * Un indicateur NON SECRET, pose a cote du cookie de session et lisible par
- * la page : l'en-tete du site s'en sert pour montrer « Mon espace » sans que
- * les pages pre-rendues aient a lire un cookie. Il n'accorde rien (regle 5.3) :
- * faux ou perime, il mene a l'espace personnel, qui renvoie a la connexion.
- */
-export const NOM_DE_L_INDICATEUR = 'zakali_connecte';
+export { LONGUEUR_MAXIMALE, NOM_DE_L_INDICATEUR, retourSur } from '@/comptes/adresses';
 
-/** Les reponses des formulaires ne se gardent nulle part. */
-const PRIVE = 'private, no-store';
-
-/** Au-dela, un mot de passe n'est pas un mot de passe : il ne coutera pas un scrypt. */
-export const LONGUEUR_MAXIMALE = 200;
-
-export type ErreurDeConnexion = 'identifiants' | 'trop-de-tentatives' | 'indisponible';
-export type ErreurDInscription =
-  | 'courriel-invalide'
-  | 'mot-de-passe-court'
-  | 'mot-de-passe-long'
-  | 'courriel-pris'
-  | 'indisponible';
+/** Les reponses des formulaires, et les pages de compte, ne se gardent nulle part. */
+export const PRIVE = 'private, no-store';
 
 // ─────────────────────────────────────────────────────────────────────────────
 //  Les garde-fous
@@ -70,18 +60,6 @@ export function origineAdmise(requete: Request, siteUrl = process.env.NEXT_PUBLI
   } catch {
     return false;
   }
-}
-
-/**
- * Ou revenir apres la connexion : un chemin INTERNE, prefixe d'une langue du
- * site, ou rien. Aucune adresse d'un autre site, aucun `//hote`, aucune barre
- * inverse : un lien de connexion ne doit pas devenir une porte de sortie.
- */
-export function retourSur(saisi: unknown): string | null {
-  if (typeof saisi !== 'string' || saisi.length > 500) return null;
-  if (/[\\\u0000-\u001f\u007f]/.test(saisi) || saisi.includes('//')) return null;
-  const langues = CODES.join('|');
-  return new RegExp(`^/(?:${langues})(?:[/?#]|$)`).test(saisi) ? saisi : null;
 }
 
 // ─────────────────────────────────────────────────────────────────────────────

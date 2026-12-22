@@ -2,7 +2,7 @@
  * src/proxy.ts
  * Zakali Press — la porte d'entree des adresses.
  *
- * Trois choses, et rien d'autre :
+ * Trois choses, plus les en-tetes des pages de compte :
  *
  *   1. une arrivee sans prefixe de langue est redirigee UNE FOIS vers la
  *      meilleure langue, en conservant le chemin demande ;
@@ -27,6 +27,7 @@
 import { NextResponse, type NextRequest } from 'next/server';
 
 import { estLangue, negocier, type Langue } from '@/i18n/langues';
+import { PAGES_PRIVEES } from '@/comptes/adresses';
 import { pageDepuisSegment } from '@/i18n/segments';
 
 const COOKIE_LANGUE = 'zk.langue';
@@ -88,8 +89,17 @@ export function proxy(requete: NextRequest) {
   // chemin cote navigateur, ou l'adresse est celle que le visiteur voit —
   // /es/catalogo, et non la clef interne.
   const interne = ['', langue, page, ...reste].join('/');
-  if (interne === pathname) return NextResponse.next();
-  return NextResponse.rewrite(new URL(interne + search, requete.url));
+  const reponse =
+    interne === pathname ? NextResponse.next() : NextResponse.rewrite(new URL(interne + search, requete.url));
+
+  // ── 5. Les pages de compte sont privees ───────────────────────────────────
+  // Ni un cache partage — le CDN de Hostinger est devant le site — ni un
+  // moteur ne doivent les garder, que l'indexation soit ouverte ou non.
+  if (PAGES_PRIVEES.has(page)) {
+    reponse.headers.set('Cache-Control', 'private, no-store');
+    reponse.headers.set('X-Robots-Tag', 'noindex, nofollow');
+  }
+  return reponse;
 }
 
 export const config = {
