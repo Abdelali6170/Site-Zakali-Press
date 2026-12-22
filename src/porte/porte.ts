@@ -19,7 +19,7 @@
  */
 
 import type { Lecteur } from '@/comptes/comptes';
-import { entreeDe, ficheDeLEntree, type EntreeDIndex, type IndexCharge } from '@/index/index';
+import { entreeDe, ficheDeLEntree, type EntreeDIndex, type Fiche, type IndexCharge } from '@/index/index';
 
 export type Decision =
   | { statut: 404 }
@@ -69,10 +69,33 @@ export function droitDeLire(charge: IndexCharge, entree: EntreeDIndex, lecteur: 
   if (lecteur.role === 'admin') return true;
   const fiche = ficheDeLEntree(charge, entree);
   if (!fiche) return false;
+  return droitSurLaFiche(fiche, lecteur);
+}
+
+/**
+ * Regle 5, questions 2 a 4, pour une edition entiere : ce lecteur peut-il
+ * lire le reserve de cette fiche ?
+ *
+ * C'est la SEULE ecriture de la portee. La porte (`droitDeLire`), la liseuse
+ * et l'espace personnel (`editionsLisibles`) passent toutes par ici : ce que
+ * l'espace promet est exactement ce que la porte sert (regle 9.4).
+ */
+export function droitSurLaFiche(fiche: Fiche, lecteur: Lecteur | null): boolean {
+  if (!lecteur) return false;
+  if (lecteur.role === 'admin') return true;
   return lecteur.achats.some(
     (achat) =>
       achat.clefDOeuvre === fiche.clefDOeuvre && (fiche.portee === 'work' || achat.langue === fiche.langue),
   );
+}
+
+/**
+ * Regle 9.4 — les editions que ce lecteur peut reellement lire, dans l'ordre
+ * de l'index. Sous `work`, un achat en ouvre toutes les langues du volume ;
+ * sous `edition`, la seule achetee.
+ */
+export function editionsLisibles(charge: IndexCharge, lecteur: Lecteur | null): Fiche[] {
+  return charge.index.fiches.filter((fiche) => droitSurLaFiche(fiche, lecteur));
 }
 
 /**

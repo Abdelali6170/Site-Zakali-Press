@@ -50,6 +50,10 @@ function registreEnMemoire() {
       appels += 1;
       return achats.get(compte) ?? [];
     },
+    async commandesEnAttente() {
+      appels += 1;
+      return [];
+    },
   };
   return { registre, comptes, achats, appels: () => appels };
 }
@@ -218,5 +222,6 @@ describe.skipIf(!baseDeclaree())('le registre MySQL, contre la base de DATABASE_
     );
     const lecteur = await lecteurDeLaRequete(registreMySQL, SECRET, ouvrirUneSession(SECRET, id));
     expect(lecteur?.achats).toEqual([{ clefDOeuvre: 'biology-2e-vol-2', langue: 'en' }]);
+    expect(await registreMySQL.commandesEnAttente(id)).toEqual([{ clefDOeuvre: 'biology-2e-vol-1', langue: 'fr' }]);
   });
 });

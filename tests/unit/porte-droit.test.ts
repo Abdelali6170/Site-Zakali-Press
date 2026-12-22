@@ -15,6 +15,7 @@ import {
   lecteurDeLaRequete,
   type Achat,
   type Compte,
+  type Lecteur,
   type Registre,
 } from '@/comptes/comptes';
 import { cookieDeSession, NOM_DU_COOKIE, ouvrirUneSession } from '@/comptes/session';
@@ -24,7 +25,7 @@ import { chargerIndex, type EntreeDIndex, type IndexCharge } from '@/index/index
 import type { Langue } from '@/i18n/langues';
 import { lireManifeste } from '@/ouvrages/manifeste';
 import { CACHE_DE_L_OFFERT, CACHE_DU_RESERVE } from '@/porte/livraison';
-import { deciderPourLeLecteur } from '@/porte/porte';
+import { deciderPourLeLecteur, droitDeLire, editionsLisibles } from '@/porte/porte';
 import { servirDepuisLeQuai } from '@/porte/stockage-local';
 import { MANIFESTE_DOUBLE, monterLeQuaiDEssai, type QuaiDEssai } from '../aides/quai-essai';
 
@@ -56,6 +57,12 @@ function registreEnMemoire() {
       appels += 1;
       return commandes
         .filter((c) => c.compte === compte && c.etat === 'validee')
+        .map(({ clefDOeuvre, langue }) => ({ clefDOeuvre, langue }));
+    },
+    async commandesEnAttente(compte) {
+      appels += 1;
+      return commandes
+        .filter((c) => c.compte === compte && c.etat === 'en_attente')
         .map(({ clefDOeuvre, langue }) => ({ clefDOeuvre, langue }));
     },
   };
@@ -222,6 +229,40 @@ describe('regle 5, question 4 — la portee de l’ouvrage', () => {
       lecteurDeLaRequete(registre, SECRET, cookie),
     );
     expect(decision).toMatchObject({ statut: 200, reserve: true });
+  });
+});
+
+describe('regle 9.4 — ce que la portee ouvre, et ce que la porte sert, sont la meme chose', () => {
+  /** Les editions `<clef>/<langue>` que l'espace personnel listerait. */
+  function lisibles(charge: IndexCharge, lecteur: Lecteur | null): string[] {
+    return editionsLisibles(charge, lecteur).map((f) => `${f.clefDOeuvre}/${f.langue}`);
+  }
+
+  const membre = (achats: Achat[]): Lecteur => ({ id: 1, courriel: 'l@exemple.invalid', role: 'membre', achats });
+
+  it('sous « edition », la seule edition achetee ; sous « work », toutes les langues du volume', () => {
+    const achat = membre([{ clefDOeuvre: 'essai-double-vol-1', langue: 'fr' }]);
+    expect(lisibles(sousEdition, achat)).toEqual(['essai-double-vol-1/fr']);
+    const langues = sousWork.index.fiches.filter((f) => f.clefDOeuvre === 'essai-double-vol-1').map((f) => f.langue);
+    expect(langues.length).toBeGreaterThan(1);
+    expect(lisibles(sousWork, achat).sort()).toEqual(langues.map((l) => `essai-double-vol-1/${l}`).sort());
+  });
+
+  it('personne, rien ; un compte sans achat, rien ; un administrateur, tout', () => {
+    expect(lisibles(sousWork, null)).toEqual([]);
+    expect(lisibles(sousWork, membre([]))).toEqual([]);
+    expect(editionsLisibles(sousWork, { ...membre([]), role: 'admin' })).toHaveLength(sousWork.index.fiches.length);
+  });
+
+  it('chaque edition listee ouvre ses fichiers reserves a la porte, et aucune autre', () => {
+    const lecteur = membre([{ clefDOeuvre: 'essai-double-vol-1', langue: 'fr' }]);
+    for (const charge of [sousWork, sousEdition]) {
+      const listees = new Set(lisibles(charge, lecteur));
+      for (const entree of charge.index.entrees.filter((e) => e.acces === 'reserve')) {
+        const [clef, langue] = entree.adresse.split('/');
+        expect(droitDeLire(charge, entree, lecteur), entree.adresse).toBe(listees.has(`${clef}/${langue}`));
+      }
+    }
   });
 });
 

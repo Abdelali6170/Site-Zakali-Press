@@ -49,6 +49,8 @@ export interface Registre {
   /** Rend l'identifiant cree, ou `null` si le courriel a deja un compte. */
   creerUnCompte(courriel: string, condensat: string): Promise<number | null>;
   achatsValides(compte: number): Promise<Achat[]>;
+  /** Ce qui attend la validation : montre dans l'espace personnel, n'ouvre rien (regle 5.1). */
+  commandesEnAttente(compte: number): Promise<Achat[]>;
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -144,6 +146,14 @@ export const registreMySQL: Registre = {
   async achatsValides(compte) {
     const [lignes] = await base().query<(RowDataPacket & Achat)[]>(
       "SELECT DISTINCT clef_d_oeuvre AS clefDOeuvre, langue FROM commandes WHERE compte_id = ? AND etat = 'validee'",
+      [compte],
+    );
+    return lignes.map(({ clefDOeuvre, langue }) => ({ clefDOeuvre, langue }));
+  },
+
+  async commandesEnAttente(compte) {
+    const [lignes] = await base().query<(RowDataPacket & Achat)[]>(
+      "SELECT DISTINCT clef_d_oeuvre AS clefDOeuvre, langue FROM commandes WHERE compte_id = ? AND etat = 'en_attente'",
       [compte],
     );
     return lignes.map(({ clefDOeuvre, langue }) => ({ clefDOeuvre, langue }));
