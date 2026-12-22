@@ -374,6 +374,23 @@ audio {
   color: var(--principale);
 }
 
+/* La déconnexion est un bouton de formulaire (règle 9.3), habillé en lien. */
+.mobile-sortie {
+  display: block;
+  width: 100%;
+  padding: 0.45rem 0;
+  font: inherit;
+  text-align: left;
+  color: var(--attenue);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.mobile-sortie:hover {
+  color: var(--principale);
+}
+
 @media (max-width: 900px) {
   .liens,
   .actions {
@@ -1581,6 +1598,12 @@ body:has(.liseuse) .pied {
 
 .espace-sortie {
   margin-top: 3rem;
+}
+
+.reserve-connexion {
+  margin-top: 1.25rem;
+  color: var(--attenue);
+  font-size: 0.9rem;
 }
 
 .entete-sortie {

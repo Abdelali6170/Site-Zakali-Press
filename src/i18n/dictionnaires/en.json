@@ -72,6 +72,7 @@
   "reserve.message": "This chapter is reserved for readers of “{volume}”.",
   "reserve.decouvrir": "Discover the volume",
   "reserve.sommaireDuVolume": "The volume’s contents",
+  "reserve.dejaLecteur": "Already own this volume?",
 
   "liseuse.sommaire": "Contents",
   "liseuse.choisir": "Go to chapter",

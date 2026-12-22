@@ -25,7 +25,12 @@ import type { Langue } from '@/i18n/langues';
 import { cheminDeLecture } from '@/i18n/segments';
 import { traducteur } from '@/i18n/traduire';
 
-export type ChapitreDeLiseuse = { titre: string; contenu: string; offert: boolean };
+/**
+ * `offert` : lisible par tous. `ouvert` : lisible par CE lecteur — offert, ou
+ * reserve a un lecteur qui y a droit. La liseuse ne fait que montrer : la
+ * porte revérifie chaque fichier (regle 5.3).
+ */
+export type ChapitreDeLiseuse = { titre: string; contenu: string; offert: boolean; ouvert: boolean };
 
 type Proprietes = {
   langue: Langue;
@@ -97,7 +102,7 @@ export default function Liseuse({
   const allerA = (choix: number) => {
     const chapitre = choix ? chapitres[choix - 1] : null;
     // Le reserve s'explique sur une page entiere, hors du cadre.
-    if (chapitre && !chapitre.offert) {
+    if (chapitre && !chapitre.ouvert) {
       window.location.assign(cheminDeLecture(langue, slug, choix));
       return;
     }
@@ -127,7 +132,7 @@ export default function Liseuse({
             <option value={0}>{t('liseuse.sommaire')}</option>
             {chapitres.map((chapitre, place) => (
               <option key={chapitre.contenu} value={place + 1}>
-                {chapitre.offert ? chapitre.titre : `${chapitre.titre} — ${t('fiche.reserve')}`}
+                {chapitre.ouvert ? chapitre.titre : `${chapitre.titre} — ${t('fiche.reserve')}`}
               </option>
             ))}
           </select>

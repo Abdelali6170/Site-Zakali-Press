@@ -4,8 +4,9 @@
  *
  * Sans `chapitre`, le sommaire du volume. Avec, le chapitre a cette place du
  * sommaire (a partir de 1) :
- *   - offert, il s'ouvre dans la liseuse, sous l'en-tete du site ;
- *   - reserve, la page l'explique en entier — couverture, prix, ce que
+ *   - offert, ou reserve a un lecteur qui y a droit, il s'ouvre dans la
+ *     liseuse, sous l'en-tete du site ;
+ *   - reserve sinon, la page l'explique en entier — couverture, prix, ce que
  *     contient le volume, son sommaire — avec le menu et le pied de page.
  *
  * Le contenu lui-meme reste servi par la porte : c'est elle qui decide, et
@@ -21,7 +22,10 @@ import { notFound, redirect } from 'next/navigation';
 
 import Liseuse from '@/composants/Liseuse';
 import SommaireDuVolume from '@/composants/SommaireDuVolume';
+import { lecteurDeLaPage } from '@/comptes/lecteur-de-la-page';
 import { indexDuSite } from '@/index/charge';
+import { ficheDe } from '@/index/index';
+import { droitSurLaFiche } from '@/porte/porte';
 import { estLangue, type Langue } from '@/i18n/langues';
 import { chemin, cheminDeContenu, cheminDeLecture } from '@/i18n/segments';
 import { traducteur } from '@/i18n/traduire';
@@ -76,12 +80,30 @@ export async function generateMetadata(proprietes: Proprietes): Promise<Metadata
   };
 }
 
+/**
+ * Ce lecteur peut-il lire le reserve de ce volume ?
+ *
+ * Regle 5.3 — la page MONTRE ce que le droit accorderait : elle ouvre la
+ * liseuse a un acheteur, mais chaque fichier repasse par la porte. Le calcul
+ * est celui de la porte (`droitSurLaFiche`).
+ *
+ * Regle 9.1 — un volume tout offert ne cherche personne, et sans cookie
+ * `lecteurDeLaPage` ne touche ni le secret ni la base.
+ */
+async function lecteurEtDroit(code: Langue, detail: DetailDuVolume) {
+  if (detail.chapitres.every((c) => c.offert)) return { connecte: false, droit: false };
+  const lecteur = await lecteurDeLaPage();
+  const fiche = ficheDe(indexDuSite(), code, detail.slug);
+  return { connecte: lecteur !== null, droit: fiche ? droitSurLaFiche(fiche, lecteur) : false };
+}
+
 export default async function Lire(proprietes: Proprietes) {
   const { code, detail, rang, figure } = await chercher(proprietes);
   const chapitre = rang ? detail.chapitres[rang - 1] : null;
+  const { connecte, droit } = await lecteurEtDroit(code, detail);
 
-  if (chapitre && !chapitre.offert) {
-    return <ChapitreReserve langue={code} detail={detail} rang={rang!} />;
+  if (chapitre && !chapitre.offert && !droit) {
+    return <ChapitreReserve langue={code} detail={detail} rang={rang!} connecte={connecte} />;
   }
 
   return (
@@ -95,6 +117,7 @@ export default async function Lire(proprietes: Proprietes) {
         titre: c.titre,
         contenu: cheminDeContenu(c.adresse),
         offert: c.offert,
+        ouvert: c.offert || droit,
       }))}
       rangInitial={rang}
       figure={rang ? figure : null}
@@ -107,8 +130,23 @@ export default async function Lire(proprietes: Proprietes) {
   );
 }
 
-/** Un chapitre reserve : une page du site, en pleine largeur. */
-function ChapitreReserve({ langue, detail, rang }: { langue: Langue; detail: DetailDuVolume; rang: number }) {
+/**
+ * Un chapitre reserve : une page du site, en pleine largeur.
+ *
+ * Sans session, elle propose de se connecter, avec retour a ce chapitre. Elle
+ * n'accorde rien : c'est la porte qui servira, ou non.
+ */
+function ChapitreReserve({
+  langue,
+  detail,
+  rang,
+  connecte,
+}: {
+  langue: Langue;
+  detail: DetailDuVolume;
+  rang: number;
+  connecte: boolean;
+}) {
   const t = traducteur(langue);
   const chapitre = detail.chapitres[rang - 1];
   const langues = detail.autresLangues.length + 1;
@@ -177,6 +215,15 @@ function ChapitreReserve({ langue, detail, rang }: { langue: Langue; detail: Det
                 </a>
               )}
             </div>
+
+            {!connecte && (
+              <p className="reserve-connexion">
+                {t('reserve.dejaLecteur')}{' '}
+                <a href={chemin(langue, 'connexion', { requete: { retour: cheminDeLecture(langue, detail.slug, rang) } })}>
+                  {t('nav.connexion')}
+                </a>
+              </p>
+            )}
           </div>
         </div>
       </section>

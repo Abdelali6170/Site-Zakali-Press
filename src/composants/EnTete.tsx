@@ -21,8 +21,9 @@
 
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 
+import { ACTIONS_DE_COMPTE, NOM_DE_L_INDICATEUR } from '@/comptes/adresses';
 import type { Discipline, Famille } from '@/contenu/disciplines';
 import { LANGUES, type Langue } from '@/i18n/langues';
 import { chemin, routeDe } from '@/i18n/segments';
@@ -35,8 +36,35 @@ type Proprietes = {
   enAvant: Discipline[];
 };
 
+/**
+ * Une session est-elle ouverte ? Lu dans l'INDICATEUR non secret, pose a cote
+ * du cookie de session — lui reste HttpOnly, hors de portee du script.
+ *
+ * Le serveur rend toujours « Se connecter » : l'enveloppe ne lit aucun
+ * cookie, et les pages restent pre-rendues. Le navigateur corrige au montage.
+ * L'indicateur n'accorde rien : faux ou perime, il mene a l'espace personnel,
+ * qui renvoie a la connexion.
+ */
+function sessionIndiquee(): boolean {
+  return document.cookie.split(';').some((morceau) => morceau.trim() === `${NOM_DE_L_INDICATEUR}=1`);
+}
+const sansAbonnement = () => () => {};
+
+/** La deconnexion : un bouton de formulaire POST, jamais un lien (regle 9.3). */
+function BoutonDeSortie({ langue, className }: { langue: Langue; className?: string }) {
+  return (
+    <form className="entete-sortie" method="post" action={ACTIONS_DE_COMPTE.deconnexion}>
+      <input type="hidden" name="langue" value={langue} />
+      <button type="submit" className={className}>
+        {traducteur(langue)('nav.deconnexion')}
+      </button>
+    </form>
+  );
+}
+
 export default function EnTete({ langue, nomDeLaMaison, familles, enAvant }: Proprietes) {
   const t = traducteur(langue);
+  const connecte = useSyncExternalStore(sansAbonnement, sessionIndiquee, () => false);
 
   // La page courante se lit dans le chemin, cote navigateur : l'adresse y est
   // celle que le visiteur voit — /es/catalogo — et non la clef interne vers
@@ -196,12 +224,23 @@ export default function EnTete({ langue, nomDeLaMaison, familles, enAvant }: Pro
             })}
           </div>
 
-          <a className="lien" href={chemin(langue, 'connexion')}>
-            {t('nav.connexion')}
-          </a>
-          <a className="bouton bouton-principal" href={chemin(langue, 'inscription')}>
-            {t('nav.inscription')}
-          </a>
+          {connecte ? (
+            <>
+              <BoutonDeSortie langue={langue} className="lien" />
+              <a className="bouton bouton-principal" href={chemin(langue, 'compte')}>
+                {t('nav.espacePersonnel')}
+              </a>
+            </>
+          ) : (
+            <>
+              <a className="lien" href={chemin(langue, 'connexion')}>
+                {t('nav.connexion')}
+              </a>
+              <a className="bouton bouton-principal" href={chemin(langue, 'inscription')}>
+                {t('nav.inscription')}
+              </a>
+            </>
+          )}
         </div>
 
         <button
@@ -253,12 +292,25 @@ export default function EnTete({ langue, nomDeLaMaison, familles, enAvant }: Pro
 
         <p className="mobile-titre">{t('nav.compte')}</p>
         <ul className="mobile-liste">
-          <li>
-            <a href={chemin(langue, 'connexion')}>{t('nav.connexion')}</a>
-          </li>
-          <li>
-            <a href={chemin(langue, 'inscription')}>{t('nav.inscription')}</a>
-          </li>
+          {connecte ? (
+            <>
+              <li>
+                <a href={chemin(langue, 'compte')}>{t('nav.espacePersonnel')}</a>
+              </li>
+              <li>
+                <BoutonDeSortie langue={langue} className="mobile-sortie" />
+              </li>
+            </>
+          ) : (
+            <>
+              <li>
+                <a href={chemin(langue, 'connexion')}>{t('nav.connexion')}</a>
+              </li>
+              <li>
+                <a href={chemin(langue, 'inscription')}>{t('nav.inscription')}</a>
+              </li>
+            </>
+          )}
         </ul>
       </div>
     </header>
