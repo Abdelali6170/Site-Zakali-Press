@@ -26,7 +26,7 @@ import path from 'node:path';
 import { Readable } from 'node:stream';
 
 import type { EntreeDIndex } from '@/index/index';
-import { dispositionDeTelechargement } from '@/porte/livraison';
+import { CACHE_DE_L_OFFERT, CACHE_DU_RESERVE, dispositionDeTelechargement } from '@/porte/livraison';
 import { typeDeContenu } from '@/porte/types-de-contenu';
 import { racineDesDerives, racineDuQuai } from '@/quai/chemins';
 
@@ -49,6 +49,8 @@ export function servirDepuisLeQuai(
   entree: EntreeDIndex,
   entetePlage: string | null,
   nom?: string,
+  /** Servi a un lecteur qui y a droit : rien ne doit en garder copie (regle 5.7). */
+  reserve = false,
 ): Response {
   let racine: string;
   try {
@@ -70,9 +72,7 @@ export function servirDepuisLeQuai(
   const entetes = new Headers({
     'Content-Type': typeDeContenu(fichier),
     'Accept-Ranges': 'bytes',
-    // Seul l'offert passe la porte aujourd'hui : il peut etre mis en cache.
-    // Le jour ou le reserve passera, ses reponses devront etre `private`.
-    'Cache-Control': 'public, max-age=3600',
+    'Cache-Control': reserve ? CACHE_DU_RESERVE : CACHE_DE_L_OFFERT,
   });
   if (nom) entetes.set('Content-Disposition', dispositionDeTelechargement(nom));
 

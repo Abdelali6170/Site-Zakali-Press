@@ -51,6 +51,15 @@ export function dureeDeSignature(entree: EntreeDIndex): number {
   return entree.sorte === 'video' || entree.sorte === 'audio' ? 4 * 3600 : 5 * 60;
 }
 
+/**
+ * Regle 5.7 — la part offerte se garde une heure ; le reserve, nulle part.
+ *
+ * `private` interdit a tout intermediaire — le CDN de Hostinger (`hcdn`) est
+ * devant le site — de garder la reponse ; `no-store` l'interdit au navigateur.
+ */
+export const CACHE_DE_L_OFFERT = 'public, max-age=3600';
+export const CACHE_DU_RESERVE = 'private, no-store';
+
 /** Ce qu'un relais demande au site de fichiers : il l'utilise aussitot. */
 export const DUREE_DU_RELAIS = 60;
 

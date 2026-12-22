@@ -17,6 +17,8 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { fabriquerIndex } from '@/index/fabriquer';
 import { chargerIndex, entreeDe, type EntreeDIndex, type IndexCharge } from '@/index/index';
 import {
+  CACHE_DE_L_OFFERT,
+  CACHE_DU_RESERVE,
   dispositionDeTelechargement,
   dureeDeSignature,
   nomDeTelechargement,
@@ -153,6 +155,34 @@ describe('regle 8.4 — ce qui porte des liens est relaye, le poids est redirige
     expect(reponse.headers.get('content-range')).toBe('bytes 10-19/500');
     expect((await reponse.arrayBuffer()).byteLength).toBe(10);
     expect(recues.at(-1)?.plage).toBe('bytes=10-19');
+  });
+});
+
+describe('regle 5.7 — un contenu paye ne se met pas en cache', () => {
+  it('relaye : l’offert garde une heure de cache public, le reserve part « private, no-store »', async () => {
+    const offert = await servirDepuisLeSiteDeFichiers(distant, entree(CHAPITRE), null, undefined);
+    expect(offert.headers.get('cache-control')).toBe(CACHE_DE_L_OFFERT);
+
+    const page = entree('essai-double-vol-1/fr/pages/chapitre_02.html');
+    expect(page.acces).toBe('reserve');
+    const reserve = await servirDepuisLeSiteDeFichiers(distant, page, null, undefined, true);
+    expect(reserve.status).toBe(200);
+    expect(reserve.headers.get('cache-control')).toBe(CACHE_DU_RESERVE);
+  });
+
+  it('redirige : la 307 d’un fichier reserve part « private, no-store »', async () => {
+    const pdf = entree('essai-double-vol-1/fr/pdf/double-tome-1.pdf');
+    expect(pdf.acces).toBe('reserve');
+    const reponse = await servirDepuisLeSiteDeFichiers(distant, pdf, null, 'double-tome-1.pdf', true);
+    expect(reponse.status).toBe(307);
+    expect(reponse.headers.get('cache-control')).toBe(CACHE_DU_RESERVE);
+  });
+
+  it('une plage reservee aussi', async () => {
+    const page = entree('essai-double-vol-1/fr/pages/chapitre_02.html');
+    const reponse = await servirDepuisLeSiteDeFichiers(distant, page, 'bytes=0-9', undefined, true);
+    expect(reponse.status).toBe(206);
+    expect(reponse.headers.get('cache-control')).toBe(CACHE_DU_RESERVE);
   });
 });
 

@@ -2,28 +2,34 @@
  * src/porte/porte.ts
  * Zakali Press — la porte unique du contenu des ouvrages : qui passe.
  *
- * Toute adresse `/contenu/…` arrive ici. La decision ne regarde que l'index :
+ * Toute adresse `/contenu/…` arrive ici, et c'est ICI seulement que le droit
+ * se decide (regle 5.4) :
  *
  *   - regle 4.1 — une adresse absente de l'index n'atteint rien. Elle est
  *     CHERCHEE, jamais composee en chemin : une adresse malicieuse ne
  *     correspond a rien, sans qu'aucun filtre ait eu a la reconnaitre ;
  *   - regle 4.3 — ce qui est offert l'est par l'index ; le reste est reserve,
- *     et repond 403, pas 404 : le lecteur doit savoir que la page existe.
- *
- * Les comptes n'existent pas encore : personne n'a donc de droit sur le
- * reserve. Le jour ou ils arrivent, c'est ICI que le droit s'ajoute, et nulle
- * part ailleurs.
+ *     et repond 403 a qui n'y a pas droit, pas 404 : le lecteur doit savoir
+ *     que la page existe ;
+ *   - regle 5 — le reserve s'ouvre en quatre questions : offert ? connecte ?
+ *     administrateur ? commande validee selon la portee de l'ouvrage ?
+ *   - regle 9.1 — le lecteur n'est cherche QUE pour une entree reservee :
+ *     l'offert ne touche jamais la base, meme avec un cookie ;
+ *   - regle 5.3 — chaque fichier repasse ici : aucune page n'accorde rien.
  */
 
-import { entreeDe, type EntreeDIndex, type IndexCharge } from '@/index/index';
+import type { Lecteur } from '@/comptes/comptes';
+import { entreeDe, ficheDeLEntree, type EntreeDIndex, type IndexCharge } from '@/index/index';
 
 export type Decision =
   | { statut: 404 }
   | { statut: 403; entree: EntreeDIndex }
-  | { statut: 200; entree: EntreeDIndex }
+  /** `reserve` : servi a un lecteur qui y a droit, donc jamais mis en cache (regle 5.7). */
+  | { statut: 200; entree: EntreeDIndex; reserve: boolean }
   /** Une adresse de dossier dont la page d'accueil est indexee : on y renvoie. */
   | { statut: 308; vers: string };
 
+/** Ce que dit l'index seul, sans lecteur : le reserve y repond 403. */
 export function decider(charge: IndexCharge, adresse: string): Decision {
   const entree = entreeDe(charge, adresse);
   if (!entree) {
@@ -49,5 +55,41 @@ export function decider(charge: IndexCharge, adresse: string): Decision {
     return { statut: 404 };
   }
   if (entree.acces !== 'offert') return { statut: 403, entree };
-  return { statut: 200, entree };
+  return { statut: 200, entree, reserve: false };
+}
+
+/**
+ * Regle 5, questions 2 a 4 : ce lecteur peut-il lire cette entree reservee ?
+ *
+ * Une entree dont l'edition n'a pas de fiche est refusee a tout membre : dans
+ * le doute, la porte reste fermee.
+ */
+export function droitDeLire(charge: IndexCharge, entree: EntreeDIndex, lecteur: Lecteur | null): boolean {
+  if (!lecteur) return false;
+  if (lecteur.role === 'admin') return true;
+  const fiche = ficheDeLEntree(charge, entree);
+  if (!fiche) return false;
+  return lecteur.achats.some(
+    (achat) =>
+      achat.clefDOeuvre === fiche.clefDOeuvre && (fiche.portee === 'work' || achat.langue === fiche.langue),
+  );
+}
+
+/**
+ * La decision complete. `lireLecteur` n'est appele que pour une entree
+ * reservee (regle 9.1) ; ses erreurs — secret de session absent, base
+ * injoignable — remontent telles quelles : une faute de configuration ne se
+ * deguise pas en refus.
+ */
+export async function deciderPourLeLecteur(
+  charge: IndexCharge,
+  adresse: string,
+  lireLecteur: () => Promise<Lecteur | null>,
+): Promise<Decision> {
+  const decision = decider(charge, adresse);
+  if (decision.statut !== 403) return decision;
+  const { entree } = decision;
+  return droitDeLire(charge, entree, await lireLecteur())
+    ? { statut: 200, entree, reserve: true }
+    : decision;
 }

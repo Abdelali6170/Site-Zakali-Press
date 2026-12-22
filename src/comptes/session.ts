@@ -37,6 +37,15 @@ export function ouvrirUneSession(secret: string, compte: number, maintenant = Da
   return `${compte}.${emisLe}.${signer(secret, compte, emisLe)}`;
 }
 
+/** La valeur du cookie de session dans un en-tete `Cookie`, ou `undefined`. */
+export function cookieDeSession(entete: string | null): string | undefined {
+  for (const morceau of (entete ?? '').split(';')) {
+    const egal = morceau.indexOf('=');
+    if (egal > 0 && morceau.slice(0, egal).trim() === NOM_DU_COOKIE) return morceau.slice(egal + 1).trim();
+  }
+  return undefined;
+}
+
 /** L'identifiant du compte, ou `null` : cookie absent, altere ou expire. */
 export function lireUneSession(secret: string, valeur: string | undefined, maintenant = Date.now()): number | null {
   const morceaux = /^(\d{1,10})\.(\d{1,12})\.([0-9a-f]{64})$/.exec(valeur ?? '');

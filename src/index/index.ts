@@ -121,6 +121,8 @@ export type IndexCharge = {
   index: Index;
   parAdresse: ReadonlyMap<string, EntreeDIndex>;
   parSlug: ReadonlyMap<string, Fiche>;
+  /** `<clef d'oeuvre>/<langue>` → la fiche de cette edition (regle 5). */
+  parEdition: ReadonlyMap<string, Fiche>;
 };
 
 export function chargerIndex(index: Index): IndexCharge {
@@ -132,7 +134,20 @@ export function chargerIndex(index: Index): IndexCharge {
   }
   const parAdresse = new Map(index.entrees.map((entree) => [entree.adresse, entree]));
   const parSlug = new Map(index.fiches.map((fiche) => [`${fiche.langue}/${fiche.slug}`, fiche]));
-  return { index, parAdresse, parSlug };
+  const parEdition = new Map(index.fiches.map((fiche) => [`${fiche.clefDOeuvre}/${fiche.langue}`, fiche]));
+  return { index, parAdresse, parSlug, parEdition };
+}
+
+/**
+ * La fiche de l'edition a laquelle appartient une entree, ou `undefined`.
+ *
+ * Une adresse d'index commence par `<clef d'oeuvre>/<langue>/` (regle 4.2) :
+ * ses deux premiers segments sont CHERCHES dans la table des editions, jamais
+ * interpretes autrement.
+ */
+export function ficheDeLEntree(charge: IndexCharge, entree: EntreeDIndex): Fiche | undefined {
+  const [clef, langue] = entree.adresse.split('/');
+  return charge.parEdition.get(`${clef}/${langue}`);
 }
 
 /**

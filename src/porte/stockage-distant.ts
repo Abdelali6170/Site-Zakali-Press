@@ -13,7 +13,13 @@
 
 import type { EntreeDIndex } from '@/index/index';
 import { adresseSignee } from '@/porte/signature';
-import { DUREE_DU_RELAIS, dureeDeSignature, seRelaie } from '@/porte/livraison';
+import {
+  CACHE_DE_L_OFFERT,
+  CACHE_DU_RESERVE,
+  DUREE_DU_RELAIS,
+  dureeDeSignature,
+  seRelaie,
+} from '@/porte/livraison';
 import { typeDeContenu } from '@/porte/types-de-contenu';
 
 /** Ce qu'un relais reprend de la reponse du site de fichiers. */
@@ -26,14 +32,20 @@ export async function servirDepuisLeSiteDeFichiers(
   entree: EntreeDIndex,
   entetePlage: string | null,
   nom: string | undefined,
+  /** Servi a un lecteur qui y a droit : rien ne doit en garder copie (regle 5.7). */
+  reserve = false,
 ): Promise<Response> {
   if (!seRelaie(entree)) {
     const vers = adresseSignee(distant.base, distant.secret, entree.adresse, {
       duree: dureeDeSignature(entree),
       nom,
     });
-    // Une redirection mise en cache survivrait a sa signature.
-    return new Response(null, { status: 307, headers: { Location: vers, 'Cache-Control': 'no-store' } });
+    // Une redirection mise en cache survivrait a sa signature ; celle d'un
+    // fichier reserve, gardee par un intermediaire, le donnerait a un autre.
+    return new Response(null, {
+      status: 307,
+      headers: { Location: vers, 'Cache-Control': reserve ? CACHE_DU_RESERVE : 'no-store' },
+    });
   }
 
   const source = adresseSignee(distant.base, distant.secret, entree.adresse, { duree: DUREE_DU_RELAIS });
@@ -61,9 +73,7 @@ export async function servirDepuisLeSiteDeFichiers(
 
   const entetes = new Headers({
     'Content-Type': typeDeContenu(entree.fichier),
-    // Seul l'offert passe la porte aujourd'hui : il peut etre mis en cache
-    // (regle 5.7). Le jour ou le reserve passera, ses reponses seront `private`.
-    'Cache-Control': 'public, max-age=3600',
+    'Cache-Control': reserve ? CACHE_DU_RESERVE : CACHE_DE_L_OFFERT,
   });
   for (const nomDEntete of ENTETES_REPRIS) {
     const valeur = reponse.headers.get(nomDEntete);
