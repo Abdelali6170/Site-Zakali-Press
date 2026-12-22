@@ -813,6 +813,17 @@ code : la changer est un commit.
 jour où il arrive, rien ne change ici : le droit de lire lit déjà l'état de la
 commande.
 
+L'achat se construit **par paliers**, chacun seulement quand le précédent devient
+pénible (décision de l'éditeur, 22 décembre 2026) :
+
+1. **fait** — le lecteur écrit à l'adresse que montre la fiche ; l'éditeur lui
+   accorde le volume par `npm run commande -- --accorder`, qui crée une commande
+   déjà validée ;
+2. un bouton « Commander » sur la fiche crée une commande **en attente**, que
+   l'éditeur valide en ligne de commande ;
+3. une page d'administration, réservée au rôle `admin` ;
+4. le paiement en ligne, qui valide de lui-même.
+
 **Le frein aux essais de mot de passe** est un compteur en mémoire
 (`src/comptes/tentatives.ts`) : dix échecs en quinze minutes par courriel, puis
 refus sans calcul jusqu'à ce que la fenêtre passe. Sans troisième table (règle

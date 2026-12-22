@@ -282,9 +282,24 @@ inscription, déconnexion et espace personnel, en trois langues ; les
 formulaires vont à des routes POST `/api/compte/…`, qui contrôlent l'origine
 elles-mêmes (règle 9.3) ; l'en-tête lit l'indicateur non secret
 `zakali_connecte` ; la liseuse ouvre le réservé à qui y a droit, la porte
-revérifiant chaque fichier. Restent : la validation d'une commande à la main,
-puis la mise en ligne (base MySQL Hostinger, `DATABASE_URL` et
-`SESSION_SECRET` sur la Web App, versement du réservé, contrôle du CDN).
+revérifiant chaque fichier. **Les commandes, palier 1** (23 décembre 2026) :
+la fiche dit d'écrire à `zakalipress@gmail.com` (adresse dans
+`src/contenu/editorial/maison.json`), et l'éditeur accorde le volume à la main :
+
+```
+npm run commande -- --lister [courriel]
+npm run commande -- --accorder <courriel> <volume>   # a blanc, puis --appliquer
+npm run commande -- --annuler <numero>               # a blanc, puis --appliquer
+```
+
+`<volume>` est l'identifiant de la fiche, tel que l'adresse le porte
+(`biology-volume-i` est l'anglais). Le lecteur doit avoir créé son compte. La
+base visée est celle de `DATABASE_URL`, affichée en tête : pour écrire dans
+celle de Hostinger, la poser le temps de la commande et autoriser le poste dans
+« MySQL à distance » de hPanel. Les paliers suivants sont dans `docs/REGLES.md`
+(ce qui reste ouvert). Reste la mise en ligne des comptes (base MySQL
+Hostinger, `DATABASE_URL` et `SESSION_SECRET` sur la Web App, versement du
+réservé, contrôle du CDN) : sans elle, rien de tout cela ne sert en ligne.
 
 **Biology 2e se vend langue par langue** (décision de l'éditeur, 21 décembre
 2026) : portée `edition`, 39 € par langue. Un achat du Volume I en français
