@@ -659,6 +659,13 @@ des fichiers, les sessions d'un cookie signé.
 >
 > **Figé par** — `tests/unit/base.test.ts` : le schéma crée exactement les deux
 > tables, sans rien effacer, et se rejoue sans dommage contre une vraie base.
+> `tests/unit/compte-pages.test.ts` et `tests/unit/lire-droit.test.ts` : sans
+> cookie, les pages se rendent sans `DATABASE_URL` ni `SESSION_SECRET`.
+>
+> **Ce qui en découle pour l'en-tête** — l'enveloppe commune ne lit aucun
+> cookie : elle rendrait dynamiques toutes les pages pré-rendues. Un indicateur
+> **non secret**, `zakali_connecte`, est posé à côté du cookie de session
+> (HttpOnly) ; l'en-tête le lit dans le navigateur. Il n'accorde rien.
 
 ### 9.2 — Le leurre de comparaison doit être un vrai condensat
 
@@ -678,6 +685,16 @@ condensat **réellement calculé**.
 
 Ni un lien ni une image ne peuvent déconnecter un visiteur.
 
+> **Comment** — les trois formulaires de compte vont à des routes POST
+> (`/api/compte/…`) qui refusent une autre origine : `Sec-Fetch-Site` doit
+> valoir `same-origin`, ou, à défaut, `Origin` être l'adresse déclarée du site.
+> Pas de Server Actions : leur contrôle compare `Origin` à `Host`, et derrière
+> le proxy de Hostinger l'application se voit à `0.0.0.0:3000`. L'adresse
+> traduite `/fr/deconnexion`, en GET, ne fait que proposer le bouton.
+>
+> **Figé par** — `tests/unit/compte-formulaires.test.ts` : les routes n'ont que
+> POST, et un POST d'une autre origine n'efface rien.
+
 ### 9.4 — L'espace personnel liste ce que la portée ouvre réellement
 
 Sous la portée `work`, un membre qui a acheté une édition peut en lire trois.
@@ -686,6 +703,13 @@ L'espace personnel doit le montrer.
 > **Pourquoi** — ce n'est pas une faille, il y a droit. Mais dans l'ancien site
 > c'était une promesse tenue en silence : les éditions payées sans le savoir
 > n'étaient accessibles qu'en connaissant leur adresse.
+>
+> **Comment** — la portée ne s'écrit qu'une fois, `droitSurLaFiche`
+> (`src/porte/porte.ts`) : la porte, la liseuse et l'espace personnel y passent
+> tous. Une commande en attente y est montrée, sans lien de lecture.
+>
+> **Figé par** — `tests/unit/porte-droit.test.ts` (chaque édition listée est
+> exactement celle que la porte ouvre) et `tests/unit/compte-pages.test.ts`.
 
 ---
 
@@ -765,6 +789,14 @@ code : la changer est un commit.
 **Le paiement** n'est pas branché. Une commande passe en « validée » à la main. Le
 jour où il arrive, rien ne change ici : le droit de lire lit déjà l'état de la
 commande.
+
+**Le frein aux essais de mot de passe** est un compteur en mémoire
+(`src/comptes/tentatives.ts`) : dix échecs en quinze minutes par courriel, puis
+refus sans calcul jusqu'à ce que la fenêtre passe. Sans troisième table (règle
+9.1), il a trois limites assumées : il repart de zéro à chaque déploiement et ne
+vaut que pour un processus ; il ne compte pas par adresse IP, faute de savoir
+quelle valeur de `X-Forwarded-For` est fiable derrière Hostinger ; un tiers peut
+bloquer un quart d'heure l'adresse de quelqu'un d'autre.
 
 **Les audios de chapitre** doivent remplacer l'audio par figure, retiré du site.
 Leur emplacement n'est pas arrêté ; l'indexation devra être rouverte quand il le

@@ -259,7 +259,12 @@ deux tables (`npm run base`), les comptes et la session signée, et **le droit
 dans la porte** (règle 5) : le lecteur n'est cherché que pour le réservé, et
 tout réservé servi part en `private, no-store`. Un cookie présent sans
 `SESSION_SECRET`, ou une base injoignable, répondent 500 — jamais un faux
-refus. Restent : les pages de compte, la validation d'une commande à la main,
+refus. **Les pages de compte** aussi (22 décembre 2026, en local) : connexion,
+inscription, déconnexion et espace personnel, en trois langues ; les
+formulaires vont à des routes POST `/api/compte/…`, qui contrôlent l'origine
+elles-mêmes (règle 9.3) ; l'en-tête lit l'indicateur non secret
+`zakali_connecte` ; la liseuse ouvre le réservé à qui y a droit, la porte
+revérifiant chaque fichier. Restent : la validation d'une commande à la main,
 puis la mise en ligne (base MySQL Hostinger, `DATABASE_URL` et
 `SESSION_SECRET` sur la Web App, versement du réservé, contrôle du CDN).
 
