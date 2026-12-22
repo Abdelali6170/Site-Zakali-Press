@@ -146,6 +146,7 @@ saisissent nulle part.
 | `extractPdf` | `false` | un extrait PDF est-il offert au téléchargement |
 | `figureVideo` | `true` | les séquences vidéo des figures sont-elles servies |
 | `figureAudio` | `false` | les pistes audio par figure le sont-elles |
+| `volumes[].freeFigureVideos` | `[]` | les langues dont les vidéos de figures de **ce volume** sont offertes dans tous les chapitres — celles d'un livre imprimé (règle 4.8) |
 
 > **Pourquoi** — chacun de ces réglages a d'abord été une constante valable pour
 > tout le site, et chacun a dû être repris ouvrage par ouvrage. On part
@@ -335,6 +336,28 @@ y renvoie.
 >
 > **Figé par** — un test qui vérifie qu'un chapitre cité par le sommaire mais non
 > offert répond 403, et non 404.
+
+### 4.8 — Une adresse imprimée ne cesse jamais de répondre
+
+Un livre imprimé porte des QR vers les vidéos de ses figures, à l'adresse
+`/contenu/<clef d'œuvre>/<langue>/<dossier des chapitres>/media/video/chNN/<nom>.mp4`.
+Ces adresses sont gravées : elles ne changent plus, et un QR ne dit pas qui le
+scanne. Les vidéos d'une édition imprimée sont donc **offertes dans tous ses
+chapitres**, par un réglage du manifeste (`freeFigureVideos`, par volume et par
+langue). C'est encore une déduction (règle 4.3) : aucun fichier n'est nommé. La
+page du chapitre, sa narration et les autres langues gardent leur niveau.
+
+> **Pourquoi** — le Volume I anglais de Biology 2e est sorti sur Amazon KDP avec
+> 91 QR. Le 22 décembre 2026, les 84 qui ne visaient pas le chapitre 1
+> répondaient 403 : un acheteur du livre ne pouvait voir aucune vidéo au-delà du
+> premier chapitre.
+>
+> **Conséquence à préserver** — déclarer les vidéos libres d'une édition
+> **avant** sa sortie imprimée, et ajouter ses adresses aux adresses imprimées.
+>
+> **Figé par** — `tests/unit/videos-libres.test.ts` (le réglage, et rien
+> d'autre ne s'ouvre) et `tests/unit/adresses-imprimees.test.ts` (chaque
+> adresse imprimée mène à une vidéo offerte de l'index versionné).
 
 ### 4.4 — La narration est indexée, pas seulement lue
 

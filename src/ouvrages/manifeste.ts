@@ -71,6 +71,12 @@ export type Volume = {
   /** En centimes. Formate a l'affichage, jamais avant (regle 8.2). */
   prix: number;
   textes: Record<Langue, TexteDeVolume>;
+  /**
+   * Les langues dans lesquelles les videos de figures de ce volume sont
+   * OFFERTES, tous chapitres — celles d'un livre imprime dont les QR y menent
+   * (regle 4.8). Les pages des chapitres, elles, gardent leur niveau d'acces.
+   */
+  videosLibres: Langue[];
 };
 
 /** L'ouvrage amont, quand il y en a un. Facultatif (regle 1.9). */
@@ -154,6 +160,7 @@ const FORME = z.object({
         number: z.number().int().positive(),
         featured: z.boolean().default(false),
         price: z.number().int().nonnegative(),
+        freeFigureVideos: z.array(z.string()).default([]),
       }).catchall(
         z.union([
           z.number(),
@@ -317,11 +324,33 @@ export function lireManifeste(brut: unknown, source: string): Manifeste {
       };
     }
 
+    // Regle 4.8 — des videos promises libres doivent l'etre vraiment : une
+    // langue que l'ouvrage ne sert pas, ou des videos que l'ouvrage ne sert
+    // pas du tout, laisseraient les QR d'un livre imprime sans reponse.
+    const videosLibres: Langue[] = [];
+    brutVolume.freeFigureVideos.forEach((declaree, place) => {
+      const champ = `volumes[${rang}].freeFigureVideos[${place}]`;
+      if (!estLangue(declaree) || !langues.includes(declaree)) {
+        anomalies.push(`${champ} : langue que l’ouvrage ne sert pas — « ${declaree} ».`);
+      } else if (videosLibres.includes(declaree)) {
+        anomalies.push(`${champ} : langue declaree deux fois — « ${declaree} ».`);
+      } else {
+        videosLibres.push(declaree);
+      }
+    });
+    if (videosLibres.length > 0 && !reglages.videoDeFigure) {
+      anomalies.push(
+        `volumes[${rang}].freeFigureVideos : des videos libres, alors que settings.figureVideo ` +
+          'les retire du site.',
+      );
+    }
+
     volumes.push({
       numero,
       enAvant: brutVolume.featured === true,
       prix: brutVolume.price,
       textes,
+      videosLibres,
     });
   });
 

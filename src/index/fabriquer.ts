@@ -282,7 +282,7 @@ function fabriquerEdition(
     const contenu = inscrirePage(chapitre.adresse, acces);
 
     const figures = figuresDuChapitre(chapitre.adresse, contenu, chapitre.numero, connues);
-    inscrireLesMedias(chantier, manifeste, langue, figures, prefixe, acces, nom);
+    inscrireLesMedias(chantier, manifeste, langue, figures, prefixe, acces, nom, volume.videosLibres.includes(langue));
     for (const figure of figures) {
       figuresDuVolume.add(`${figure.numero}/${figure.nom}`);
       chantier.attribuees.add(`${manifeste.id}/${langue}/${figure.numero}/${figure.nom}`);
@@ -445,6 +445,12 @@ function figuresDuChapitre(
  * Les medias des figures d'un chapitre, au meme niveau d'acces que lui (regle
  * 4.4), chacune dans son propre dossier `chNN` (regle 3.5).
  *
+ * Une exception, et une seule : les VIDEOS d'une edition que le manifeste
+ * declare libre (`freeFigureVideos`) sont offertes dans tous les chapitres —
+ * les QR d'un livre imprime y menent (regle 4.8). La narration et la page du
+ * chapitre gardent le niveau du chapitre. C'est encore une deduction (regle
+ * 4.3) : aucun fichier n'est nomme.
+ *
  * La NARRATION fait foi : elle donne la liste des figures, et rien d'autre ne
  * la donne (regles 3.1 et 3.2). Une video dont le nom de base n'est pas dans
  * cette liste n'est PAS indexee — c'est ce qui ecarte un doublon enregistre
@@ -458,13 +464,14 @@ function inscrireLesMedias(
   prefixe: string,
   acces: NiveauDAcces,
   nom: string,
+  videosLibres: boolean,
 ): void {
   const parDossier = new Map<number, FigureConnue[]>();
   for (const figure of figures) {
     parDossier.set(figure.numero, [...(parDossier.get(figure.numero) ?? []), figure]);
   }
   for (const [numero, duDossier] of parDossier) {
-    inscrireUnDossier(chantier, manifeste, langue, numero, duDossier, prefixe, acces, nom);
+    inscrireUnDossier(chantier, manifeste, langue, numero, duDossier, prefixe, acces, nom, videosLibres);
   }
 }
 
@@ -477,6 +484,7 @@ function inscrireUnDossier(
   prefixe: string,
   acces: NiveauDAcces,
   nom: string,
+  videosLibres: boolean,
 ): void {
   const chapitre = nomDeChapitreMedia(numeroDeChapitre);
   if (figures.some((f) => f.reference === 'audio')) {
@@ -519,7 +527,7 @@ function inscrireUnDossier(
           fichier,
         ),
         sorte,
-        acces,
+        sorte === 'video' && videosLibres ? 'offert' : acces,
       );
     }
   }
