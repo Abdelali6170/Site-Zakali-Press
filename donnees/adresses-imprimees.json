@@ -1,0 +1,385 @@
+{
+  "$commentaire": [
+    "Zakali Press — les adresses imprimees dans les livres (regle 4.8).",
+    "",
+    "Chaque adresse est gravee dans un QR d’un livre deja vendu : elle ne change plus.",
+    "Le test tests/unit/adresses-imprimees.test.ts exige que chacune mene a une video",
+    "offerte de l’index versionne ; npm run verifier les demande au site en ligne.",
+    "",
+    "Un livre de plus : ajouter ses adresses ici, et declarer freeFigureVideos dans le",
+    "manifeste, AVANT sa sortie."
+  ],
+  "livres": [
+    {
+      "livre": "Biology 2e — Volume I — Course (EN), Amazon KDP",
+      "decodeLe": "2026-12-22",
+      "qr": 91,
+      "adresses": [
+        {
+          "page": 9,
+          "adresse": "https://zakalipress.com/contenu/biology-2e-vol-1/en/chapters/media/video/ch01/bio2e_ch01_fig2a_eight_properties_of_life.mp4"
+        },
+        {
+          "page": 10,
+          "adresse": "https://zakalipress.com/contenu/biology-2e-vol-1/en/chapters/media/video/ch01/bio2e_ch01_fig2b_levels_of_organization.mp4"
+        },
+        {
+          "page": 12,
+          "adresse": "https://zakalipress.com/contenu/biology-2e-vol-1/en/chapters/media/video/ch01/bio2e_ch01_fig2c_polar_bear_homeostasis.mp4"
+        },
+        {
+          "page": 13,
+          "adresse": "https://zakalipress.com/contenu/biology-2e-vol-1/en/chapters/media/video/ch01/bio2e_ch01_fig2d_condor_energy_processing.mp4"
+        },
+        {
+          "page": 15,
+          "adresse": "https://zakalipress.com/contenu/biology-2e-vol-1/en/chapters/media/video/ch01/bio2e_ch01_fig2e_phylogenetic_tree_three_domains.mp4"
+        },
+        {
+          "page": 18,
+          "adresse": "https://zakalipress.com/contenu/biology-2e-vol-1/en/chapters/media/video/ch01/bio2e_ch01_fig1a_cyanobacteria_stromatolites.mp4"
+        },
+        {
+          "page": 21,
+          "adresse": "https://zakalipress.com/contenu/biology-2e-vol-1/en/chapters/media/video/ch01/bio2e_ch01_fig1b_scientific_method_cycle.mp4"
+        },
+        {
+          "page": 31,
+          "adresse": "https://zakalipress.com/contenu/biology-2e-vol-1/en/chapters/media/video/ch02/bio2e_ch02_fig1a_atomic_structure_helium_to_biology.mp4"
+        },
+        {
+          "page": 33,
+          "adresse": "https://zakalipress.com/contenu/biology-2e-vol-1/en/chapters/media/video/ch02/bio2e_ch02_fig1b_orbital_shapes_sp.mp4"
+        },
+        {
+          "page": 35,
+          "adresse": "https://zakalipress.com/contenu/biology-2e-vol-1/en/chapters/media/video/ch02/bio2e_ch02_fig1c_periodic_table_of_life.mp4"
+        },
+        {
+          "page": 36,
+          "adresse": "https://zakalipress.com/contenu/biology-2e-vol-1/en/chapters/media/video/ch02/bio2e_ch02_fig1d_bohr_diagrams_groups.mp4"
+        },
+        {
+          "page": 38,
+          "adresse": "https://zakalipress.com/contenu/biology-2e-vol-1/en/chapters/media/video/ch02/bio2e_ch02_fig2a_three_types_of_chemical_bonds.mp4"
+        },
+        {
+          "page": 40,
+          "adresse": "https://zakalipress.com/contenu/biology-2e-vol-1/en/chapters/media/video/ch02/bio2e_ch02_fig2c_molecular_polarity_water_methane_CO2.mp4"
+        },
+        {
+          "page": 41,
+          "adresse": "https://zakalipress.com/contenu/biology-2e-vol-1/en/chapters/media/video/ch02/bio2e_ch02_fig2b_ionic_bond_NaCl_formation.mp4"
+        },
+        {
+          "page": 44,
+          "adresse": "https://zakalipress.com/contenu/biology-2e-vol-1/en/chapters/media/video/ch02/bio2e_ch02_fig3a_water_polarity_and_geometry.mp4"
+        },
+        {
+          "page": 46,
+          "adresse": "https://zakalipress.com/contenu/biology-2e-vol-1/en/chapters/media/video/ch02/bio2e_ch02_fig3b_water_hydrogen_bonds_network.mp4"
+        },
+        {
+          "page": 48,
+          "adresse": "https://zakalipress.com/contenu/biology-2e-vol-1/en/chapters/media/video/ch02/bio2e_ch02_fig3c_ph_scale_of_life.mp4"
+        },
+        {
+          "page": 51,
+          "adresse": "https://zakalipress.com/contenu/biology-2e-vol-1/en/chapters/media/video/ch02/bio2e_ch02_fig5a_three_types_of_isomers.mp4"
+        },
+        {
+          "page": 55,
+          "adresse": "https://zakalipress.com/contenu/biology-2e-vol-1/en/chapters/media/video/ch02/bio2e_ch02_fig5b_functional_groups.mp4"
+        },
+        {
+          "page": 58,
+          "adresse": "https://zakalipress.com/contenu/biology-2e-vol-1/en/chapters/media/video/ch02/bio2e_ch02_fig4a_bicarbonate_buffer_equilibrium.mp4"
+        },
+        {
+          "page": 65,
+          "adresse": "https://zakalipress.com/contenu/biology-2e-vol-1/en/chapters/media/video/ch03/bio2e_ch03_fig1a_dehydration_hydrolysis_reversible.mp4"
+        },
+        {
+          "page": 67,
+          "adresse": "https://zakalipress.com/contenu/biology-2e-vol-1/en/chapters/media/video/ch04/bio2e_ch04_fig1a_dehydration_synthesis_glucose_maltose.mp4"
+        },
+        {
+          "page": 69,
+          "adresse": "https://zakalipress.com/contenu/biology-2e-vol-1/en/chapters/media/video/ch04/bio2e_ch04_fig1b_hydrolysis_maltose_glucose.mp4"
+        },
+        {
+          "page": 71,
+          "adresse": "https://zakalipress.com/contenu/biology-2e-vol-1/en/chapters/media/video/ch03/bio2e_ch03_fig2a_glucose_ring_and_linear_forms.mp4"
+        },
+        {
+          "page": 72,
+          "adresse": "https://zakalipress.com/contenu/biology-2e-vol-1/en/chapters/media/video/ch03/bio2e_ch03_fig2b_three_common_disaccharides.mp4"
+        },
+        {
+          "page": 73,
+          "adresse": "https://zakalipress.com/contenu/biology-2e-vol-1/en/chapters/media/video/ch03/bio2e_ch03_fig2c_polysaccharides_storage_vs_structure.mp4"
+        },
+        {
+          "page": 76,
+          "adresse": "https://zakalipress.com/contenu/biology-2e-vol-1/en/chapters/media/video/ch04/bio2e_ch04_fig2a_fiber_microbiome_scfa_effects.mp4"
+        },
+        {
+          "page": 78,
+          "adresse": "https://zakalipress.com/contenu/biology-2e-vol-1/en/chapters/media/video/ch03/bio2e_ch03_fig3a_saturated_vs_unsaturated_fatty_acids.mp4"
+        },
+        {
+          "page": 80,
+          "adresse": "https://zakalipress.com/contenu/biology-2e-vol-1/en/chapters/media/video/ch03/bio2e_ch03_fig3b_phospholipid_bilayer_architecture.mp4"
+        },
+        {
+          "page": 81,
+          "adresse": "https://zakalipress.com/contenu/biology-2e-vol-1/en/chapters/media/video/ch03/bio2e_ch03_fig3c_cholesterol_and_cortisol.mp4"
+        },
+        {
+          "page": 83,
+          "adresse": "https://zakalipress.com/contenu/biology-2e-vol-1/en/chapters/media/video/ch04/bio2e_ch04_fig3a_plasma_membrane_fluid_mosaic.mp4"
+        },
+        {
+          "page": 86,
+          "adresse": "https://zakalipress.com/contenu/biology-2e-vol-1/en/chapters/media/video/ch03/bio2e_ch03_fig4a_amino_acid_building_block.mp4"
+        },
+        {
+          "page": 87,
+          "adresse": "https://zakalipress.com/contenu/biology-2e-vol-1/en/chapters/media/video/ch03/bio2e_ch03_fig4b_peptide_bond_formation.mp4"
+        },
+        {
+          "page": 89,
+          "adresse": "https://zakalipress.com/contenu/biology-2e-vol-1/en/chapters/media/video/ch03/bio2e_ch03_fig4c_sickle_cell_hemoglobin.mp4"
+        },
+        {
+          "page": 90,
+          "adresse": "https://zakalipress.com/contenu/biology-2e-vol-1/en/chapters/media/video/ch03/bio2e_ch03_fig4d_alpha_helix_and_beta_sheet.mp4"
+        },
+        {
+          "page": 91,
+          "adresse": "https://zakalipress.com/contenu/biology-2e-vol-1/en/chapters/media/video/ch03/bio2e_ch03_fig4e_four_levels_of_protein_structure.mp4"
+        },
+        {
+          "page": 93,
+          "adresse": "https://zakalipress.com/contenu/biology-2e-vol-1/en/chapters/media/video/ch04/bio2e_ch04_fig4a_enzyme_activity_kinetics_graphs.mp4"
+        },
+        {
+          "page": 96,
+          "adresse": "https://zakalipress.com/contenu/biology-2e-vol-1/en/chapters/media/video/ch03/bio2e_ch03_fig5a_dna_nucleotide.mp4"
+        },
+        {
+          "page": 97,
+          "adresse": "https://zakalipress.com/contenu/biology-2e-vol-1/en/chapters/media/video/ch03/bio2e_ch03_fig5b_dna_double_helix.mp4"
+        },
+        {
+          "page": 99,
+          "adresse": "https://zakalipress.com/contenu/biology-2e-vol-1/en/chapters/media/video/ch03/bio2e_ch03_fig5c_ribosome_and_translation.mp4"
+        },
+        {
+          "page": 102,
+          "adresse": "https://zakalipress.com/contenu/biology-2e-vol-1/en/chapters/media/video/ch04/bio2e_ch04_fig5a_central_dogma_transcription_translation.mp4"
+        },
+        {
+          "page": 105,
+          "adresse": "https://zakalipress.com/contenu/biology-2e-vol-1/en/chapters/media/video/ch04/bio2e_ch04_fig5b_crispr_cas9_mechanism.mp4"
+        },
+        {
+          "page": 114,
+          "adresse": "https://zakalipress.com/contenu/biology-2e-vol-1/en/chapters/media/video/ch05/bio2e_ch05_fig1a_cell_types_microscopy_comparison.mp4"
+        },
+        {
+          "page": 117,
+          "adresse": "https://zakalipress.com/contenu/biology-2e-vol-1/en/chapters/media/video/ch05/bio2e_ch05_fig1b_light_vs_electron_microscope.mp4"
+        },
+        {
+          "page": 119,
+          "adresse": "https://zakalipress.com/contenu/biology-2e-vol-1/en/chapters/media/video/ch05/bio2e_ch05_fig2a_prokaryotic_cell_structure.mp4"
+        },
+        {
+          "page": 122,
+          "adresse": "https://zakalipress.com/contenu/biology-2e-vol-1/en/chapters/media/video/ch05/bio2e_ch05_fig2b_surface_area_volume.mp4"
+        },
+        {
+          "page": 124,
+          "adresse": "https://zakalipress.com/contenu/biology-2e-vol-1/en/chapters/media/video/ch05/bio2e_ch05_fig3a_nucleus_structure_detailed.mp4"
+        },
+        {
+          "page": 127,
+          "adresse": "https://zakalipress.com/contenu/biology-2e-vol-1/en/chapters/media/video/ch05/bio2e_ch05_fig3c_endomembrane_system_protein_pathway.mp4"
+        },
+        {
+          "page": 128,
+          "adresse": "https://zakalipress.com/contenu/biology-2e-vol-1/en/chapters/media/video/ch05/bio2e_ch05_fig3b_mitochondrion_structure.mp4"
+        },
+        {
+          "page": 139,
+          "adresse": "https://zakalipress.com/contenu/biology-2e-vol-1/en/chapters/media/video/ch06/bio2e_ch06_fig1a_membrane_fluidity_temperature.mp4"
+        },
+        {
+          "page": 143,
+          "adresse": "https://zakalipress.com/contenu/biology-2e-vol-1/en/chapters/media/video/ch06/bio2e_ch06_fig2a_selective_permeability_spectrum.mp4"
+        },
+        {
+          "page": 145,
+          "adresse": "https://zakalipress.com/contenu/biology-2e-vol-1/en/chapters/media/video/ch06/bio2e_ch06_fig3a_simple_diffusion.mp4"
+        },
+        {
+          "page": 147,
+          "adresse": "https://zakalipress.com/contenu/biology-2e-vol-1/en/chapters/media/video/ch06/bio2e_ch06_fig3d_ion_channel_gated.mp4"
+        },
+        {
+          "page": 149,
+          "adresse": "https://zakalipress.com/contenu/biology-2e-vol-1/en/chapters/media/video/ch06/bio2e_ch06_fig3b_osmosis_u_tube.mp4"
+        },
+        {
+          "page": 151,
+          "adresse": "https://zakalipress.com/contenu/biology-2e-vol-1/en/chapters/media/video/ch06/bio2e_ch06_fig3c_tonicity_animal_plant.mp4"
+        },
+        {
+          "page": 153,
+          "adresse": "https://zakalipress.com/contenu/biology-2e-vol-1/en/chapters/media/video/ch06/bio2e_ch06_fig4a_sodium_potassium_atpase.mp4"
+        },
+        {
+          "page": 155,
+          "adresse": "https://zakalipress.com/contenu/biology-2e-vol-1/en/chapters/media/video/ch06/bio2e_ch06_fig4b_secondary_active_transport.mp4"
+        },
+        {
+          "page": 157,
+          "adresse": "https://zakalipress.com/contenu/biology-2e-vol-1/en/chapters/media/video/ch06/bio2e_ch06_fig5a_phagocytosis.mp4"
+        },
+        {
+          "page": 158,
+          "adresse": "https://zakalipress.com/contenu/biology-2e-vol-1/en/chapters/media/video/ch06/bio2e_ch06_fig5b_receptor_mediated_endocytosis.mp4"
+        },
+        {
+          "page": 160,
+          "adresse": "https://zakalipress.com/contenu/biology-2e-vol-1/en/chapters/media/video/ch06/bio2e_ch06_fig5c_exocytosis.mp4"
+        },
+        {
+          "page": 169,
+          "adresse": "https://zakalipress.com/contenu/biology-2e-vol-1/en/chapters/media/video/ch07/bio2e_ch07_fig1a_endergonic_vs_exergonic.mp4"
+        },
+        {
+          "page": 172,
+          "adresse": "https://zakalipress.com/contenu/biology-2e-vol-1/en/chapters/media/video/ch07/bio2e_ch07_fig2a_entropy_states_matter.mp4"
+        },
+        {
+          "page": 174,
+          "adresse": "https://zakalipress.com/contenu/biology-2e-vol-1/en/chapters/media/video/ch07/bio2e_ch07_fig4a_activation_energy_enzyme_diagram.mp4"
+        },
+        {
+          "page": 176,
+          "adresse": "https://zakalipress.com/contenu/biology-2e-vol-1/en/chapters/media/video/ch07/bio2e_ch07_fig4b_lock_and_key_induced_fit.mp4"
+        },
+        {
+          "page": 179,
+          "adresse": "https://zakalipress.com/contenu/biology-2e-vol-1/en/chapters/media/video/ch07/bio2e_ch07_fig5a_enzyme_kinetics_three_graphs.mp4"
+        },
+        {
+          "page": 181,
+          "adresse": "https://zakalipress.com/contenu/biology-2e-vol-1/en/chapters/media/video/ch07/bio2e_ch07_fig5b_competitive_noncompetitive_inhibition_kinetics.mp4"
+        },
+        {
+          "page": 183,
+          "adresse": "https://zakalipress.com/contenu/biology-2e-vol-1/en/chapters/media/video/ch07/bio2e_ch07_fig5c_feedback_inhibition_allosteric.mp4"
+        },
+        {
+          "page": 187,
+          "adresse": "https://zakalipress.com/contenu/biology-2e-vol-1/en/chapters/media/video/ch07/bio2e_ch07_fig3a_atp_structure_hydrolysis.mp4"
+        },
+        {
+          "page": 189,
+          "adresse": "https://zakalipress.com/contenu/biology-2e-vol-1/en/chapters/media/video/ch07/bio2e_ch07_fig3b_atp_cycle.mp4"
+        },
+        {
+          "page": 198,
+          "adresse": "https://zakalipress.com/contenu/biology-2e-vol-1/en/chapters/media/video/ch09/bio2e_ch09_fig01_carbon_oxidation_states.mp4"
+        },
+        {
+          "page": 200,
+          "adresse": "https://zakalipress.com/contenu/biology-2e-vol-1/en/chapters/media/video/ch09/bio2e_ch09_fig02_nad_nadh_redox.mp4"
+        },
+        {
+          "page": 203,
+          "adresse": "https://zakalipress.com/contenu/biology-2e-vol-1/en/chapters/media/video/ch09/bio2e_ch09_fig03_glycolysis_investment_phase.mp4"
+        },
+        {
+          "page": 206,
+          "adresse": "https://zakalipress.com/contenu/biology-2e-vol-1/en/chapters/media/video/ch09/bio2e_ch09_fig04_citric_acid_cycle.mp4"
+        },
+        {
+          "page": 209,
+          "adresse": "https://zakalipress.com/contenu/biology-2e-vol-1/en/chapters/media/video/ch09/bio2e_ch09_fig05_electron_transport_chain.mp4"
+        },
+        {
+          "page": 213,
+          "adresse": "https://zakalipress.com/contenu/biology-2e-vol-1/en/chapters/media/video/ch09/bio2e_ch09_fig06_lactic_acid_fermentation.mp4"
+        },
+        {
+          "page": 224,
+          "adresse": "https://zakalipress.com/contenu/biology-2e-vol-1/en/chapters/media/video/ch10/bio2e_ch10_fig1a_autotrophs_diversity.mp4"
+        },
+        {
+          "page": 227,
+          "adresse": "https://zakalipress.com/contenu/biology-2e-vol-1/en/chapters/media/video/ch10/bio2e_ch10_fig1b_chloroplast_two_stages.mp4"
+        },
+        {
+          "page": 229,
+          "adresse": "https://zakalipress.com/contenu/biology-2e-vol-1/en/chapters/media/video/ch10/bio2e_ch10_fig2a_pigment_absorption_spectra.mp4"
+        },
+        {
+          "page": 231,
+          "adresse": "https://zakalipress.com/contenu/biology-2e-vol-1/en/chapters/media/video/ch10/bio2e_ch10_fig2b_photosystem_structure.mp4"
+        },
+        {
+          "page": 233,
+          "adresse": "https://zakalipress.com/contenu/biology-2e-vol-1/en/chapters/media/video/ch10/bio2e_ch10_fig2c_z_scheme_linear_electron_flow.mp4"
+        },
+        {
+          "page": 236,
+          "adresse": "https://zakalipress.com/contenu/biology-2e-vol-1/en/chapters/media/video/ch10/bio2e_ch10_fig3a_calvin_cycle.mp4"
+        },
+        {
+          "page": 240,
+          "adresse": "https://zakalipress.com/contenu/biology-2e-vol-1/en/chapters/media/video/ch10/bio2e_ch10_fig4a_photosynthesis_respiration_cycle.mp4"
+        },
+        {
+          "page": 248,
+          "adresse": "https://zakalipress.com/contenu/biology-2e-vol-1/en/chapters/media/video/ch11/bio2e_ch11_fig1a_four_forms_signaling.mp4"
+        },
+        {
+          "page": 250,
+          "adresse": "https://zakalipress.com/contenu/biology-2e-vol-1/en/chapters/media/video/ch11/bio2e_ch11_fig1b_intracellular_receptor_mechanism.mp4"
+        },
+        {
+          "page": 252,
+          "adresse": "https://zakalipress.com/contenu/biology-2e-vol-1/en/chapters/media/video/ch11/bio2e_ch11_fig1c_ligand_gated_ion_channel.mp4"
+        },
+        {
+          "page": 254,
+          "adresse": "https://zakalipress.com/contenu/biology-2e-vol-1/en/chapters/media/video/ch11/bio2e_ch11_fig1d_gpcr_signaling_cycle.mp4"
+        },
+        {
+          "page": 256,
+          "adresse": "https://zakalipress.com/contenu/biology-2e-vol-1/en/chapters/media/video/ch11/bio2e_ch11_fig1e_rtk_activation_mechanism.mp4"
+        },
+        {
+          "page": 259,
+          "adresse": "https://zakalipress.com/contenu/biology-2e-vol-1/en/chapters/media/video/ch11/bio2e_ch11_fig2a_camp_second_messenger.mp4"
+        },
+        {
+          "page": 261,
+          "adresse": "https://zakalipress.com/contenu/biology-2e-vol-1/en/chapters/media/video/ch11/bio2e_ch11_fig2b_pip2_ip3_dag_pathway.mp4"
+        },
+        {
+          "page": 265,
+          "adresse": "https://zakalipress.com/contenu/biology-2e-vol-1/en/chapters/media/video/ch11/bio2e_ch11_fig3a_apoptosis_pathways.mp4"
+        },
+        {
+          "page": 269,
+          "adresse": "https://zakalipress.com/contenu/biology-2e-vol-1/en/chapters/media/video/ch11/bio2e_ch11_fig4a_quorum_sensing_mechanism.mp4"
+        }
+      ]
+    }
+  ]
+}

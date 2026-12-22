@@ -11,6 +11,7 @@
  *     demandee ;
  *   - le site de fichiers refuse une adresse sans signature, ou alteree ;
  *   - les couvertures passent par l'optimiseur d'images ;
+ *   - regle 4.8 — chaque adresse imprimee dans un livre mene a sa video ;
  *   - regle 10.4 — `robots.txt` et `X-Robots-Tag` disent la meme chose.
  *
  * Les cibles viennent de `donnees/index.json` : celui que le site deploie.
@@ -24,6 +25,7 @@ import path from 'node:path';
 
 import { chargerIndex, type Index } from '@/index/index';
 import { cheminDeContenu, cheminDeLecture } from '@/i18n/segments';
+import { adressesImprimees } from '@/verification/adresses-imprimees';
 import { ciblesDeVerification } from '@/verification/cibles';
 
 let echecs = 0;
@@ -158,6 +160,34 @@ async function principal(): Promise<void> {
       `${optimisee.status} ${optimisee.headers.get('content-type') ?? ''} ${optimisee.headers.get('content-length') ?? ''}`,
     );
   }
+
+  // ── Regle 4.8 : les adresses imprimees repondent ──────────────────────────
+  // Chacune est demandee comme un telephone qui scanne le QR : renvois suivis,
+  // jusqu'a la video elle-meme. Le domaine grave est remplace par le site
+  // verifie, pour qu'une recette se controle comme la production.
+  const imprimees = adressesImprimees();
+  const muettes: string[] = [];
+  for (let debut = 0; debut < imprimees.length; debut += 8) {
+    await Promise.all(
+      imprimees.slice(debut, debut + 8).map(async ({ livre, page, demandee }) => {
+        let reponse: Response;
+        try {
+          reponse = await fetch(`${site}/contenu/${demandee}`, { headers: { Range: 'bytes=0-0' } });
+        } catch {
+          reponse = Response.error();
+        }
+        await reponse.body?.cancel();
+        const video = (reponse.headers.get('content-type') ?? '').startsWith('video/');
+        if (!([200, 206].includes(reponse.status) && video)) muettes.push(`${livre}, p. ${page} : ${reponse.status}`);
+      }),
+    );
+  }
+  constater(
+    'adresses imprimees : chacune mene a sa video (4.8)',
+    muettes.length === 0,
+    `${imprimees.length - muettes.length}/${imprimees.length}`,
+  );
+  for (const muette of muettes.slice(0, 10)) console.log(`         ${muette}`);
 
   // ── Regle 10.4 : les deux moities disent la meme chose ────────────────────
   const reponseRobots = await demander(`${site}/robots.txt`);
