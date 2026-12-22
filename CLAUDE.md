@@ -203,6 +203,24 @@ npm run verser                                     # à blanc, puis --appliquer
 Verser **avant** de pousser l'index : le site signe ce que dit son index, et un
 fichier indexé mais pas encore versé répond 404.
 
+### Avant chaque sortie d'un livre imprimé (Amazon KDP)
+
+Les QR d'un livre imprimé visent les vidéos de ses figures, à une adresse
+gravée qu'aucun compte ne protège (règle 4.8). **Avant** que le livre sorte :
+
+1. déclarer la langue dans `freeFigureVideos` du volume, dans le manifeste ;
+2. décoder les QR du PDF intérieur envoyé à KDP, et ajouter leurs adresses à
+   `donnees/adresses-imprimees.json` — le test les suit dans l'index ;
+3. `npm run index`, `npm run verser` (à blanc, puis `--appliquer`), pousser ;
+4. `npm run verifier -- https://zakalipress.com` : les adresses imprimées
+   doivent toutes mener à leur vidéo.
+
+Sorti à ce jour : **le Volume I anglais** (livre de cours, 91 QR ; le livre
+d'exercices n'en porte aucun). Ses vidéos sont libres depuis le 22 décembre
+2026 ; jusque-là, les 84 hors du chapitre 1 répondaient 403 aux acheteurs. Les
+autres livres prêts pour KDP — Volume I FR et ES, volumes II à V — ne sont pas
+encore déclarés.
+
 Les **extraits PDF** livrés gardent les liens de l'atelier (un miroir appelé à
 disparaître, le disque de l'éditeur). `npm run extraits` en fabrique une copie
 reliée à la liseuse du site dans `derives/` — hors dépôt, hors quai — et **seule
