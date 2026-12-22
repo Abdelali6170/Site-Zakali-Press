@@ -20,6 +20,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import { notFound, redirect } from 'next/navigation';
 
+import ContactDAchat from '@/composants/ContactDAchat';
 import Liseuse from '@/composants/Liseuse';
 import SommaireDuVolume from '@/composants/SommaireDuVolume';
 import { lecteurDeLaPage } from '@/comptes/lecteur-de-la-page';
@@ -204,6 +205,7 @@ function ChapitreReserve({
                 <p className="fiche-portee">{t('catalogue.portee', { n: langues })}</p>
               )}
             </div>
+            <ContactDAchat langue={langue} titre={detail.titre} langueDeLEdition={langue} />
 
             <div className="fiche-actions">
               <a className="bouton bouton-principal" href={chemin(langue, 'catalogue', { slug: detail.slug })}>

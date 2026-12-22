@@ -108,6 +108,10 @@
   "compte.enAttenteBadge": "En attente de validation",
   "compte.editionInconnue": "Édition {clef} ({langue})",
 
+  "achat.ecrire": "Pour acheter ce volume, écrivez-nous :",
+  "achat.objet": "Achat — {titre} ({langue})",
+  "achat.corps": "Bonjour,\n\nJe souhaite acheter ce volume.\nAdresse de mon compte Zakali Press : \n",
+
   "erreur.identifiants": "Adresse ou mot de passe incorrect.",
   "erreur.trop-de-tentatives": "Trop de tentatives pour cette adresse. Réessayez dans un quart d’heure.",
   "erreur.indisponible": "Les comptes sont momentanément indisponibles. Réessayez un peu plus tard.",

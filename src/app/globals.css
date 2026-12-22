@@ -1600,6 +1600,12 @@ body:has(.liseuse) .pied {
   margin-top: 3rem;
 }
 
+.contact-achat {
+  margin: 0.75rem 0 0;
+  color: var(--attenue);
+  font-size: 0.9rem;
+}
+
 .reserve-connexion {
   margin-top: 1.25rem;
   color: var(--attenue);

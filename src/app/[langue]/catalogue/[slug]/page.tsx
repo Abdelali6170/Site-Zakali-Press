@@ -17,6 +17,7 @@ import { notFound, redirect } from 'next/navigation';
 
 import { indexDuSite } from '@/index/charge';
 import { estLangue, langue as decrire, type Langue } from '@/i18n/langues';
+import ContactDAchat from '@/composants/ContactDAchat';
 import SommaireDuVolume from '@/composants/SommaireDuVolume';
 import { chemin, cheminDeContenu, cheminDeLecture } from '@/i18n/segments';
 import { traducteur } from '@/i18n/traduire';
@@ -106,6 +107,7 @@ export default async function FicheDuVolume(proprietes: Proprietes) {
               <p className="fiche-portee">{t('catalogue.portee', { n: langues })}</p>
             )}
           </div>
+          <ContactDAchat langue={code} titre={detail.titre} langueDeLEdition={code} />
 
           <div className="fiche-actions">
             {detail.premierOffert && (

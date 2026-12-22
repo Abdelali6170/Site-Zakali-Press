@@ -108,6 +108,10 @@
   "compte.enAttenteBadge": "Pendiente de validación",
   "compte.editionInconnue": "Edición {clef} ({langue})",
 
+  "achat.ecrire": "Para comprar este volumen, escríbanos:",
+  "achat.objet": "Compra — {titre} ({langue})",
+  "achat.corps": "Hola:\n\nDeseo comprar este volumen.\nCorreo de mi cuenta Zakali Press: \n",
+
   "erreur.identifiants": "Correo electrónico o contraseña incorrectos.",
   "erreur.trop-de-tentatives": "Demasiados intentos para esta dirección. Vuelva a intentarlo dentro de un cuarto de hora.",
   "erreur.indisponible": "Las cuentas no están disponibles por el momento. Inténtelo de nuevo un poco más tarde.",

@@ -12,6 +12,13 @@
 import type { Langue } from '@/i18n/langues';
 
 import accueil from './editorial/accueil.json';
+import maison from './editorial/maison.json';
+
+/**
+ * L'adresse ou l'on ecrit pour acheter un volume, tant que l'achat se fait a
+ * la main (palier 1). Elle n'est ecrite qu'ici : la changer est un commit.
+ */
+export const COURRIEL_DE_CONTACT: string = maison.contact;
 
 export type Promesse = { titre: string; texte: string };
 

@@ -108,6 +108,10 @@
   "compte.enAttenteBadge": "Awaiting confirmation",
   "compte.editionInconnue": "Edition {clef} ({langue})",
 
+  "achat.ecrire": "To buy this volume, write to us:",
+  "achat.objet": "Purchase — {titre} ({langue})",
+  "achat.corps": "Hello,\n\nI would like to buy this volume.\nEmail address of my Zakali Press account: \n",
+
   "erreur.identifiants": "Incorrect email address or password.",
   "erreur.trop-de-tentatives": "Too many attempts for this address. Try again in a quarter of an hour.",
   "erreur.indisponible": "Accounts are temporarily unavailable. Please try again a little later.",
