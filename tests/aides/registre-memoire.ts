@@ -1,28 +1,62 @@
 /**
  * tests/aides/registre-memoire.ts
- * Zakali Press — un registre de comptes en memoire, qui compte ses appels.
+ * Zakali Press — un registre de comptes et de commandes en memoire, qui
+ * compte ses appels.
  *
- * Il sert aux tests des formulaires et des pages de compte : la regle 9.1 se
- * verifie en comptant qu'aucun appel n'a eu lieu.
+ * Il sert aux tests des formulaires, des pages de compte et des commandes :
+ * la regle 9.1 se verifie en comptant qu'aucun appel n'a eu lieu.
  */
 
-import type { Achat, Compte, Registre } from '@/comptes/comptes';
+import type { Commande, EtatDeCommande, RegistreDesCommandes } from '@/comptes/commandes';
+import type { Compte } from '@/comptes/comptes';
 import { hacher } from '@/comptes/mot-de-passe';
 import type { Langue } from '@/i18n/langues';
 
-export type CommandeEnMemoire = Achat & { compte: number; etat: 'en_attente' | 'validee' | 'annulee' };
+export type CommandeEnMemoire = {
+  id: number;
+  compte: number;
+  clefDOeuvre: string;
+  langue: Langue;
+  etat: EtatDeCommande;
+  creeLe: Date;
+  valideeLe: Date | null;
+};
 
 export function registreEnMemoire() {
   const comptes: Compte[] = [];
   const commandes: CommandeEnMemoire[] = [];
   let appels = 0;
 
-  const achats = (compte: number, etat: CommandeEnMemoire['etat']) =>
+  const achats = (compte: number, etat: EtatDeCommande) =>
     commandes
       .filter((c) => c.compte === compte && c.etat === etat)
       .map(({ clefDOeuvre, langue }) => ({ clefDOeuvre, langue }));
 
-  const registre: Registre = {
+  const vue = (c: CommandeEnMemoire): Commande => ({
+    id: c.id,
+    courriel: comptes.find((compte) => compte.id === c.compte)!.courriel,
+    clefDOeuvre: c.clefDOeuvre,
+    langue: c.langue,
+    etat: c.etat,
+    creeLe: c.creeLe,
+    valideeLe: c.valideeLe,
+  });
+
+  function commander(id: number, clefDOeuvre: string, langue: Langue, etat: EtatDeCommande = 'validee') {
+    const maintenant = new Date();
+    commandes.push({
+      id: commandes.length + 1,
+      compte: id,
+      clefDOeuvre,
+      langue,
+      etat,
+      creeLe: maintenant,
+      valideeLe: etat === 'validee' ? maintenant : null,
+    });
+    return commandes.length;
+  }
+
+  const registre: RegistreDesCommandes = {
     async compteParCourriel(courriel) {
       appels += 1;
       return comptes.find((c) => c.courriel === courriel) ?? null;
@@ -46,6 +80,27 @@ export function registreEnMemoire() {
       appels += 1;
       return achats(compte, 'en_attente');
     },
+    async commandes(courriel) {
+      appels += 1;
+      return commandes
+        .map(vue)
+        .filter((c) => courriel === undefined || c.courriel === courriel)
+        .reverse();
+    },
+    async commandeParId(id) {
+      appels += 1;
+      const commande = commandes.find((c) => c.id === id);
+      return commande ? vue(commande) : null;
+    },
+    async accorderUneCommande(compte, clefDOeuvre, langue) {
+      appels += 1;
+      return commander(compte, clefDOeuvre, langue, 'validee');
+    },
+    async annulerUneCommande(id) {
+      appels += 1;
+      const commande = commandes.find((c) => c.id === id);
+      if (commande) commande.etat = 'annulee';
+    },
   };
 
   /** Un compte actif, avec ce mot de passe. */
@@ -55,9 +110,5 @@ export function registreEnMemoire() {
     return comptes[id - 1];
   }
 
-  function commander(id: number, clefDOeuvre: string, langue: Langue, etat: CommandeEnMemoire['etat'] = 'validee') {
-    commandes.push({ compte: id, clefDOeuvre, langue, etat });
-  }
-
-  return { registre, comptes, compte, commander, appels: () => appels };
+  return { registre, comptes, commandes, compte, commander, appels: () => appels };
 }

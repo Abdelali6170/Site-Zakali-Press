@@ -19,7 +19,8 @@
     "quai:normaliser": "tsx outils/normaliser-quai.ts",
     "verser": "tsx outils/verser.ts",
     "verifier": "tsx outils/verifier.ts",
-    "base": "tsx outils/base.ts"
+    "base": "tsx outils/base.ts",
+    "commande": "tsx outils/commande.ts"
   },
   "dependencies": {
     "mysql2": "^3.24.6",
