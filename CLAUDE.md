@@ -255,10 +255,17 @@ vaut pas `ouverte`. Le proxy de Next 16 est `src/proxy.ts`.
 > `npm test` complet, à faire avant tout redépôt de `porte.php`.
 
 **Phase 5 — les comptes. En cours.** Faits, en local : la base MySQL et ses
-deux tables (`npm run base`), les comptes et la session signée. Restent : le
-droit dans la porte (règle 5), les pages de compte, la validation d'une
-commande à la main, puis la mise en ligne (base MySQL Hostinger, versement du
-réservé, contrôle du CDN).
+deux tables (`npm run base`), les comptes et la session signée, et **le droit
+dans la porte** (règle 5) : le lecteur n'est cherché que pour le réservé, et
+tout réservé servi part en `private, no-store`. Un cookie présent sans
+`SESSION_SECRET`, ou une base injoignable, répondent 500 — jamais un faux
+refus. Restent : les pages de compte, la validation d'une commande à la main,
+puis la mise en ligne (base MySQL Hostinger, `DATABASE_URL` et
+`SESSION_SECRET` sur la Web App, versement du réservé, contrôle du CDN).
+
+**Biology 2e se vend langue par langue** (décision de l'éditeur, 21 décembre
+2026) : portée `edition`, 39 € par langue. Un achat du Volume I en français
+n'ouvre ni l'anglais ni l'espagnol.
 
 ### Ce qui est en ligne
 
